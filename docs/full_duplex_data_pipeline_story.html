@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全双工语音数据产线 · 开发方案 Story</title>
+<style>
+:root{color-scheme:light;--ink:#17263d;--muted:#526177;--blue:#164681;--navy:#102540;--red:#af2536;--line:#d9e2ed;--paper:#f3f6fa;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 "Inter","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--blue);text-underline-offset:.22em}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1379de;outline-offset:3px}
+.wrap{width:min(1136px,calc(100% - 64px));margin:auto}
+header{color:white;background:linear-gradient(120deg,#10233e 15%,#163f68);border-top:5px solid #ca3d4e;padding:48px 0 39px}
+.meta{font-size:.84rem;letter-spacing:.09em;color:#d2e3f6}h1{font-size:clamp(2rem,5.2vw,3.7rem);line-height:1.16;letter-spacing:-.045em;margin:.25em 0 .3em}header p{color:#e6effa;max-width:780px;font-size:1.08rem;margin:0}
+nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;flex-wrap:wrap;gap:7px 22px;padding:13px 0}nav a{text-decoration:none;font-size:.87rem;font-weight:700}
+main{padding:24px 0 60px}section{margin:0 0 22px;background:white;padding:30px;border:1px solid var(--line);border-radius:12px;scroll-margin-top:12px}
+h2{font-size:1.67rem;line-height:1.27;margin:0 0 14px;letter-spacing:-.02em}h3{font-size:1.08rem;color:var(--blue);margin:17px 0 5px}p{margin:0 0 11px}ul,ol{margin:6px 0 12px;padding-left:1.4em}li+li{margin-top:4px}
+.lead{color:var(--muted);max-width:850px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{background:#f4f7fb;border:1px solid var(--line);border-radius:8px;padding:13px 15px}.tile h3{margin:0 0 4px}.tile p:last-child{margin-bottom:0}
+.callout{background:#fff3f3;border-left:4px solid var(--red);padding:12px 15px;margin:14px 0 0}.callout p:last-child{margin:0}
+.table{overflow:auto;margin:12px 0 14px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line)}thead th{background:#e7eef7;color:#122f55}tbody th{color:#194778;min-width:106px}tbody tr:last-child>*{border-bottom:0}tbody tr:nth-child(even){background:#f7f9fc}
+.flow{margin:18px 0;display:grid;justify-items:center;gap:7px}.node{border:1px solid #b9cce2;border-radius:8px;background:#eff5fd;color:#173b65;text-align:center;padding:9px 13px}.node b{display:block}.node small{color:var(--muted)}.flow .hub{background:var(--navy);color:#fff;border-color:var(--navy)}.flow .hub small{color:#d2e3f6}.flow .join{width:min(100%,600px)}.split{width:min(100%,740px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.connector{font-size:1.15rem;line-height:1;color:#306395}
+details{border-top:1px solid var(--line);padding:10px 0}details:last-child{padding-bottom:0}summary{cursor:pointer;font-weight:750;color:#183c64}details p:first-of-type{margin-top:8px}
+pre{margin:12px 0;background:#102540;color:#e8f2ff;overflow:auto;border-radius:8px;padding:15px;font:.83rem/1.62 var(--mono)}code{font-family:var(--mono);overflow-wrap:anywhere}pre code{overflow-wrap:normal}.small{font-size:.87rem;color:var(--muted)}
+.sim{background:#f4f8fd;border:1px solid #b9cce2;border-radius:9px;padding:15px;margin:14px 0}fieldset{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:7px 15px}legend{font-weight:700;margin-bottom:5px}label{cursor:pointer}output{font-variant-numeric:tabular-nums;font-weight:700}.timeline{display:grid;gap:6px;margin:5px 0 11px}.track{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;font-size:.83rem;font-weight:650}.rail{position:relative;height:24px;border-radius:4px;background:#e0e8f2;overflow:hidden}.clip{position:absolute;left:var(--start);width:var(--width);height:100%;border-radius:3px;background:#3469a7}.clip.user{background:#ac4051}.playhead{position:absolute;left:var(--progress,32%);inset-block:0;width:2px;background:#0e1824;z-index:1}#seek{width:100%;margin:2px 0}.notice{background:white;padding:8px 10px;border-radius:5px;border:1px solid var(--line);margin:8px 0 0;min-height:3em}
+@media(max-width:680px){.wrap{width:calc(100% - 26px)}header{padding:32px 0}section{padding:17px}h2{font-size:1.43rem}.grid{grid-template-columns:1fr}.split{gap:5px}.split .node{padding:7px 4px}.split .node small{font-size:.76rem}.table table.wide{min-width:620px}th,td{padding:8px 9px}}
+@media print{body{background:#fff}nav{display:none}.wrap{width:100%}header{background:white;color:#142840;padding:12px 0}header p,.meta{color:#263b54}section{margin-bottom:10px;padding:12px}tr,.tile,.sim{break-inside:avoid}a{color:inherit}details> :not(summary){display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="meta">小艺 Live · 多语言语音交互　／　开发方案 v1.0</div>
+<h1>全双工语音数据产线</h1>
+<p>用一套任务模板生产真人双轨、合成双轨和混合样本。用统一时间轴验收每次停顿、附和、打断、改口和工具返回，生成可追溯的训练集与回归集。</p>
+</div></header>
+<nav aria-label="文档目录"><div class="wrap">
+<a href="#story">需求 Story</a><a href="#architecture">系统流程</a><a href="#production">录制与合成</a><a href="#example">样例推演</a><a href="#workbench">工具工作台</a><a href="#contract">数据与接口</a><a href="#qa">质检与验收</a><a href="#delivery">开发拆解</a>
+</div></nav>
+<main class="wrap">
+<section id="story">
+<h2>需求 Story</h2>
+<div class="grid">
+<div class="tile"><h3>背景 · Situation</h3><p>全双工训练需要知道双方何时说、谁在听、何时该停，以及改口后后台任务怎么变。普通 ASR 音频和转写缺少统一时间轴、播放状态及目标动作。</p></div>
+<div class="tile"><h3>任务 · Task</h3><p>数据运营用一个场景模板发布真人录制和合成任务。质检员按事件审听和返工。算法人员按版本取得同口径的双轨音频、逐事件标签和回归用例。</p></div>
+<div class="tile"><h3>方案 · Action</h3><p>先做双人双轨录制、TTS 渲染和基于真人音轨的混合生产。三路统一对齐、质检和版本管理。P0 首选中文及泰英混说，覆盖附和、停顿、改口与旁人说话。</p></div>
+<div class="tile"><h3>交付 · Result</h3><p>运营可发布任务、分批返工，标注员可对照双轨修事件，算法可复现任一交付版本并接入 Live 回归。量化每标注人时的合格事件数与独立真人集的效果变化。</p></div>
+</div>
+<div class="callout"><p><strong>生产单位</strong>以会话为溯源单位，以事件为质检单位，以版本为训练交付单位。同一会话的多个变体共享派生关系。</p></div>
+</section>
+
+<section id="architecture">
+<h2>系统流程</h2>
+<p class="lead">P0 建议采用一个管理服务、独立异步处理 Worker 和对象存储。录制端、运营台和质检台通过统一任务 API 工作。</p>
+<div class="flow" role="group" aria-label="从任务配置，经三类数据生产，到质检、训练和回归">
+<div class="node hub join"><b>任务配置</b><small>语种 · 场景 · 角色卡 · 事件配额 · 授权范围</small></div>
+<div class="connector" aria-hidden="true">↓</div>
+<div class="split"><div class="node"><b>真人双轨</b><small>角色扮演／自然对话</small></div><div class="node"><b>脚本合成</b><small>情境 → 事件 → 音频</small></div><div class="node"><b>混合生产</b><small>真人用户轨＋合成助手轨</small></div></div>
+<div class="connector" aria-hidden="true">↓</div>
+<div class="node join"><b>统一时间轴与机器质检</b><small>原轨保存 · 对齐 · 事件候选 · 去重 · 因果校验</small></div>
+<div class="connector" aria-hidden="true">↓</div>
+<div class="node join"><b>人工审听、复核与发布</b><small>事件时间窗 · 动作确认 · 回退修改 · 数据集快照</small></div>
+<div class="connector" aria-hidden="true">↓</div>
+<div class="node hub join"><b>训练导出与真人回归</b><small>失败片段回流，更新下一批任务的语种和事件配额</small></div>
+</div>
+<div class="grid">
+<div class="tile"><h3>参考技术栈</h3><p>Web 工作台、HTTPS 录制端、Python API、PostgreSQL、对象存储、持久化队列和异步 Worker。音频预处理、TTS、强制对齐和可选的 codec 特征作为独立适配器。</p></div>
+<div class="tile"><h3>处理与重试</h3><p>每步按 <code>sample_id + revision + stage + config_hash</code> 幂等执行。输出通过校验后再写成功记录。暂态错误重试，质量失败按理由返工，重跑单步并生成新修订。</p></div>
+</div>
+</section>
+
+<section id="production">
+<h2>录制与合成工具链</h2>
+<h3>一套任务模板驱动三路生产</h3>
+<p>运营配置语种及地区、混说模式、场景目标、角色、触发条件、预期动作、正反例、时长区间、说话人和事件配额、分配规则。任务发布时锁定模板版本。配额按<strong>验收通过的事件</strong>统计，并联看独立说话人和会话数。</p>
+<div class="table"><table class="wide"><thead><tr><th>生产方式</th><th>操作流程</th><th>产物与失败处理</th></tr></thead><tbody>
+<tr><th>真人双轨</th><td>分发角色卡与授权说明 → 设备自检与试录 → 两端实时对话、独立本地采集 → 分片续传 → 对齐 → 审听。可导入供应商双轨及其清单，走同一质检。</td><td>保存原始轨、分片采样时间和序号，服务端形成统一会话时间轴。短片试录校验串音与时钟漂移。抖动或缺帧标出影响区间，缺轨、无法对齐或撤回授权则阻断发布。单端可续传，重录关联原任务。</td></tr>
+<tr><th>脚本合成</th><td>按模板生成口语对话 → 加入动作、触发词与后台事件 → 静态校验 → 分角色 TTS → 词级强制对齐 → 双轨排布 → 混入环境声 → 生成转写及标签。</td><td>记录脚本、提示版本、模型及音色标识、参数、随机种子。触发词对齐失败或事件落在助手机制允许区间之外，退回该步骤。可使用离线样本或存量音轨作渲染输入。</td></tr>
+<tr><th>混合生产</th><td>从获授权真人用户轨选取整段或事件窗口 → 固定真实发音、犹豫与混说 → 合成助手播报 → 以用户事件或助手锚词为基准对齐 → 生成对照与扰动版本。</td><td>保留父会话及两个轨道的来源。基于同一真人片段做的所有变体进同一 split。泰英等 TTS 表现不稳定的切片优先走此路。</td></tr>
+</tbody></table></div>
+<h3>录制同步与语义对齐</h3>
+<p>远程录制推荐用 WebRTC 传通话，独立采集本地麦克风轨。保存采样序号，结合开始／结束同步锚点估计设备偏移与漂移，记录对齐残差。支持运营批量导入双轨作为替代入口。合成时先渲染，再找实际锚词的音频时间，分别标记<strong>用户插话起点、期望停播时间窗、设备实际停播点</strong>。</p>
+<h3>难例与蒸馏扩展</h3>
+<p>P1 用可复现回放找失败片段，从失败点生成同前缀多分支。教师为候选时刻给动作与置信度，人工复核分歧样本，学生只接收决策时刻已出现的音频和状态。模型、置信度、人工复核与生成规则分别留痕。工具类案例由模拟后端验证最终状态。</p>
+</section>
+
+<section id="example">
+<h2>样例推演 · 路线播报中插话</h2>
+<p class="lead">同一段助手播报、同一个插话起点。切换行为并拖动时间轴，查看训练标签和后台状态如何变化。时间为设计示例。</p>
+<div class="sim" id="demo">
+<fieldset><legend>用户插话</legend><label><input type="radio" name="variant" value="correction" checked>「等等，改去酒店」</label><label><input type="radio" name="variant" value="acknowledge">「嗯」</label></fieldset>
+<div class="timeline" aria-hidden="true">
+<div class="track"><span>助手播放</span><div class="rail"><span class="clip" id="assistantClip" style="--start:5%;--width:32%"></span><span class="clip" id="newRouteClip" style="--start:75%;--width:25%"></span><span class="playhead"></span></div></div>
+<div class="track"><span>用户语音</span><div class="rail"><span class="clip user" id="userClip" style="--start:30%;--width:23%"></span><span class="playhead"></span></div></div>
+</div>
+<label for="seek">会话时间 <output id="timeValue" for="seek">3.2 s</output></label>
+<input id="seek" type="range" min="0" max="10000" value="3200" step="100">
+<p class="notice" id="action" role="status">用户在 3.0 秒开始纠正。系统在 3.5–4.0 秒的目标窗口内停止旧播报。</p>
+</div>
+<div class="table"><table><thead><tr><th>发生了什么</th><th>应学动作</th><th>验证结果</th></tr></thead><tbody>
+<tr><th>用户随口附和</th><td>继续当前播放。</td><td>助手完整播报，任务版本仍为 1。</td></tr>
+<tr><th>用户改去酒店</th><td>让出话轮，停播，改目的地。</td><td>以版本 2 请求酒店路线，抑制后到的版本 1 结果。</td></tr>
+<tr><th>用户停顿后续说</th><td>维持倾听，等到语义完成。</td><td>停顿内无助手完整答复起音。</td></tr>
+<tr><th>旁人说了相似指令</th><td>保持当前任务。</td><td>无停播或新工具调用，按设备混音另测真实用户漏接率。</td></tr>
+</tbody></table></div>
+</section>
+<section id="workbench">
+<h2>四个工作台</h2>
+<div class="table"><table class="wide"><thead><tr><th>使用角色</th><th>关键操作</th><th>完成条件</th></tr></thead><tbody>
+<tr><th>运营 · 任务台</th><td>建模板、预览角色卡、发布录制或合成批次。按语种、说话人和事件看配额，查看异常并批量重派。</td><td>发布即冻结版本。处理中的任务显示进度和失败原因，修改模板只影响新任务。</td></tr>
+<tr><th>录音员 · 录制台</th><td>进入双人房间，完成授权确认、权限检查和试录。看本端电平与上传状态。回放并提交，断线可从已确认分片续传。</td><td>双方上传完成，且分片序列与校验和通过。失败时可继续上传或提交重录。</td></tr>
+<tr><th>标注员 · 双轨质检台</th><td>双轨波形、独听／混听、事件跳转与窗口循环播放。图层显示词级转写、期望动作、实际播出和工具事件。支持改起止时间、两人复核和理由码。</td><td>冲突进入仲裁。操作按修订号保存，并发修改返回冲突，返工保留原始来源与历史。</td></tr>
+<tr><th>算法 · 数据发布台</th><td>按语种、事件、来源、授权用途选集，查看覆盖与分布。冻结切分和清单，导出训练／回归文件。</td><td>发布前校验来源、泄漏和文件完整性。相同输入重导清单哈希一致，模型结果可定位到失败事件。</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="contract">
+<h2>数据与接口约定</h2>
+<h3>时间、状态与版本</h3>
+<ul>
+<li>统一时间原点为对齐后会话起点。训练标注用整数毫秒，原始音频保留采样索引和原始采样率。时间区间按左闭右开处理。</li>
+<li>双轨共享会话长度，可用静音补齐。用户轨、助手轨及混音分别引用版本化对象。助手生成区间与实际播放区间分开记录，训练按模型适配配置选择视图。</li>
+<li>任务状态为草稿、已发布、已归档。样本修订状态为待生产、生产中、待机检、待人审、已通过、待返工、已拒绝。修订被替换或授权撤回后设为不可用于新发布，定位已纳入的快照并标记失效。</li>
+<li>先按说话人、会话和派生族构造互斥分组。人声克隆参考同样追溯到原始来源。固定有效 split 后再做渲染增广，并校验跨 split 文本模板及近重复音频。</li>
+</ul>
+<details open>
+<summary>会话 manifest 示例</summary>
+<pre><code>{
+  "schema_version": "1.0",
+  "session_id": "nav-001",
+  "revision": 2,
+  "template_version": "route-correction@3",
+  "origin": "hybrid",
+  "family_id": "recording-family-07",
+  "language_tags": ["zh-CN"],
+  "rights_record_id": "rights-042",
+  "duration_ms": 10000,
+  "tracks": {
+    "user": {"asset_id": "u-001", "speaker_id": "spk-017",
+             "origin": "human", "parent_asset_id": "raw-u-017"},
+    "assistant": {"asset_id": "a-001", "voice_id": "voice-03",
+                  "origin": "tts", "render_id": "render-119"}
+  },
+  "events": [
+    {"id": "e1", "type": "correction", "actor": "user",
+     "start_ms": 3000, "end_ms": 5300, "expected_action": "yield",
+     "expected_stop_window_ms": [3500, 4000],
+     "observed_stop_ms": 3700, "observation_source": "simulator"},
+    {"id": "e2", "type": "destination_change", "start_ms": 5300,
+     "expected_task_version": 2, "expected_destination": "酒店"},
+    {"id": "e3", "type": "tool_result", "start_ms": 5800,
+     "returned_task_version": 1, "expected_action": "suppress"}
+  ],
+  "annotations": {"asset_id": "transcript-001", "alignment_id": "align-2"},
+  "split": "train"
+}</code></pre>
+<p class="small">示例资产 ID 仅用于说明字段。实际导出清单附对象哈希、时长、采样率、对齐残差、机检规则版本与人工审阅记录。预期、模拟观测、真人录制和真实回放观测分别记录。</p>
+</details>
+<details open>
+<summary>P0 API 与导出包</summary>
+<div class="table"><table class="wide"><thead><tr><th>接口</th><th>关键约定</th></tr></thead><tbody>
+<tr><th><code>POST /templates/{id}/publish</code></th><td>锁定模板修订，创建可分批派发的任务。</td></tr>
+<tr><th><code>POST /sessions</code><br><code>POST /sessions/{id}/finalize</code></th><td>创建会话并取得每轨上传入口。提交时核对分片、总长和哈希。重复提交返回同一会话修订。</td></tr>
+<tr><th><code>POST /render-jobs</code></th><td>提交不可变输入清单和渲染配置，返回 job ID。job 记录阶段、可重试性和失败原因。</td></tr>
+<tr><th><code>PATCH /samples/{id}/annotations</code></th><td>事件增删改配合 <code>If-Match</code> 校验修订。保留来源、修改理由和审核人。旧修订提交返回冲突。</td></tr>
+<tr><th><code>POST /releases</code></th><td>冻结通过样本与切分规则。导出 WAV 清单、manifest JSONL、事件 JSONL 或 Parquet、校验和、授权来源与分布报告。回归包额外包含回放顺序、工具桩和期望结果。</td></tr>
+</tbody></table></div>
+</details>
+</section>
+
+<section id="qa">
+<h2>质检、验收与先导规模</h2>
+<p class="lead">表中数值为先导建议，按试录设备、对齐能力和基线测量后冻结。先导交付以独立真人回归可运行、数据可复现、难例可追踪为验收条件。</p>
+<div class="table"><table class="wide"><thead><tr><th>验收项</th><th>建议门槛与验证方式</th></tr></thead><tbody>
+<tr><th>采录和同步</th><td>发布集的双轨、哈希、授权、时间戳完整率 100%。原生双轨实验室锚点对齐残差建议 P95 ≤ 40 ms。残差在短事件评测允许范围外的片段进入复核或返录。</td></tr>
+<tr><th>质量和返工</th><td>全量机器检查。首批高风险事件人工双审，普通事件按来源、类型和语种分层抽检。建议样本级关键标签合格率 ≥95%，记录审阅样本数与错误类型。失败可退回具体工序重跑。</td></tr>
+<tr><th>切分和复现</th><td>发布前检查会话、说话人和派生族交叉数为 0。固定快照重导的清单哈希一致。中断上传续传、Worker 重试、多标注员同时提交、授权撤回均纳入验收用例。</td></tr>
+<tr><th>生产效率</th><td>记录各阶段耗时、拒绝率和成本。每周统计每标注人时通过的事件数、每千条合成的有效事件数，以及各事件在不同说话人上的覆盖。</td></tr>
+<tr><th>模型回归</th><td>固定基座、训练步数和回放链路，比较无新增数据、真人、纯合成、真人校准＋合成四组。按语种报告抢话率、附和误停率、背景误触发率、真打断停播 P95、改口后任务成功率和旧结果误播率。给出事件分母和时钟口径，联合检查首音延迟。</td></tr>
+</tbody></table></div>
+<p><strong>首轮建议</strong>中文打通链路，泰英混说做压力切片。每个切片可先以 5–10 小时真人双轨、300–500 个复核事件、3,000–5,000 条定向合成为预算输入。语种和事件配额应按本地试录与回归结果调整。</p>
+</section>
+
+<section id="delivery">
+<h2>开发 Story 与阶段出口</h2>
+<div class="table"><table class="wide"><thead><tr><th>阶段与 Story</th><th>交付项与验收</th><th>建议牵头</th></tr></thead><tbody>
+<tr><th>阶段一 · P0<br>ST‑01／02</th><td>运营能发布版本化角色卡并导入音频。录音员能试录、双轨录制、断点续传。通过缺轨、偏移、重复提交演练。</td><td>产品／数据运营、前后端</td></tr>
+<tr><th>阶段一 · P0<br>ST‑03</th><td>算法能批量生成定向合成和混合样本。同一触发词可以生成附和／纠正成对用例，逐条输出时间轴、预期状态和可定位的失败码。</td><td>音频数据算法、数据工程</td></tr>
+<tr><th>阶段二 · P0<br>ST‑04／05</th><td>质检能点事件审听、双标仲裁、退回并验证修订。发布台能冻结独立切分，训练和回归能读同一样本，抽样可回溯到模板和音轨。</td><td>标注运营、平台、评测</td></tr>
+<tr><th>阶段三 · P1<br>ST‑06</th><td>从 Live 回归失败自动生成同前缀变体。比较人工标注、教师建议和两者结合的产出成本及真人回归增益，再决定扩语种和规模。</td><td>评测、轮次算法、语言专家</td></tr>
+</tbody></table></div>
+<h3>可复用的公开实现</h3>
+<ul>
+<li>真人独立音轨、标注与抽检方法参考 <a href="https://doi.org/10.3724/2096-7004.di.2026.00d2">Magic Data 中英采录论文</a>。</li>
+<li>事件时间轴、TTS、对齐和编解码处理参考 <a href="https://github.com/MuyeHuang/DuplexOmni/tree/main/data_pipeline">DuplexOmni 数据管线</a>。决策点抽取与偏好校准参考 <a href="https://github.com/duplexgen/duplexgen-code">DuplexGen 造数代码</a>。</li>
+<li>存量双人会话的分离与修复可参考 <a href="https://github.com/sarulab-speech/DuplexChat">DuplexChat</a>。组内模型与端点基线可参考 <a href="https://github.com/ASLP-lab/Easy-Turn">Easy Turn</a>。外部代码、模型与数据沿各自许可证评估。</li>
+</ul>
+</section>
+</main>
+<script>
+const demo = document.getElementById('demo');
+const input = document.getElementById('seek');
+const timeValue = document.getElementById('timeValue');
+const assistantClip = document.getElementById('assistantClip');
+const userClip = document.getElementById('userClip');
+const newRouteClip = document.getElementById('newRouteClip');
+const action = document.getElementById('action');
+const correction = [
+  [0, '助手等待播报起点。'],
+  [500, '助手正在播报机场路线，当前任务版本为 1。'],
+  [3000, '用户开始说「等等，改去酒店」。期望停播窗口为 3.5–4.0 秒。'],
+  [3700, '旧播报已停，等待用户说完新目的地。'],
+  [5300, '用户说完，目的地更新为酒店，任务版本升为 2。'],
+  [5800, '版本 1 的结果晚到，抑制播报。'],
+  [7500, '播报版本 2 的酒店路线。'],
+  [10000, '酒店路线播报结束，任务版本保持为 2。']
+];
+const acknowledge = [
+  [0, '助手等待播报起点。'],
+  [500, '助手正在播报机场路线，当前任务版本为 1。'],
+  [3000, '用户说「嗯」。这是附和，保持播放和任务版本。'],
+  [3400, '附和已结束，助手仍在播报机场路线。'],
+  [7500, '原路线播报完成，任务版本保持为 1。']
+];
+function updateTimeline() {
+  const isCorrection = demo.querySelector('input[name="variant"]:checked').value === 'correction';
+  const time = Number(input.value);
+  const stages = isCorrection ? correction : acknowledge;
+  timeValue.value = (time / 1000).toFixed(1) + ' s';
+  demo.style.setProperty('--progress', Math.min(time / 100, 99.7) + '%');
+  assistantClip.style.setProperty('--width', isCorrection ? '32%' : '70%');
+  newRouteClip.hidden = !isCorrection;
+  userClip.style.setProperty('--width', isCorrection ? '23%' : '4%');
+  action.textContent = stages.findLast(([start]) => time >= start)[1];
+}
+demo.addEventListener('change', updateTimeline);
+input.addEventListener('input', updateTimeline);
+updateTimeline();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>录制台 · Signal Desk</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="recording">
+  <div class="app">
+    <aside class="sidebar" aria-label="生产工作台导航">
+      <a class="brand" href="index.html" aria-label="Signal Desk 首页"><span class="brand-mark" aria-hidden="true"></span><span class="brand-copy"><strong>Signal Desk</strong><span>FULL-DUPLEX DATA / P0</span></span></a>
+      <p class="side-label">生产工作区</p>
+      <nav class="side-nav" aria-label="主要工作台">
+        <a href="index.html"><span class="nav-index">00</span><span class="nav-name">产线总览</span></a>
+        <a href="task-console.html"><span class="nav-index">01</span><span class="nav-name">任务台</span></a>
+        <a href="recording-room.html" aria-current="page"><span class="nav-index">02</span><span class="nav-name">录制台</span></a>
+        <a href="qa-workbench.html"><span class="nav-index">03</span><span class="nav-name">双轨质检</span></a>
+        <a href="release-compiler.html"><span class="nav-index">04</span><span class="nav-name">发布台</span></a>
+        <a href="guide.html"><span class="nav-index">06</span><span class="nav-name">操作指南 / FAQ</span></a>
+      </nav>
+      <div class="side-foot"><b>CAPTURE / USER TRACK</b>只录本机麦克风<br>试听确认后再上传</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumbs">WORKSPACE / 录制台 / <span data-room-session>新会话</span></div><div class="timecode"><span>ASR <strong data-live-asr>连接中</strong></span></div></header>
+      <section class="page-head">
+        <div><p class="eyebrow">Capture / User microphone</p><h1>先录用户，再试听确认。</h1><p>此页只录制本机麦克风，不会自动播报助手，也不会连接另一位录制者。需要完整双轨时，请单独导入助手录音。</p></div>
+        <div class="actions"><a class="btn ghost" href="guide.html#recording">录制操作指南</a></div>
+      </section>
+      <div class="record-layout">
+        <div class="stack">
+          <section class="panel" aria-labelledby="scene-title">
+            <div class="panel-head"><div><span class="panel-kicker">1 / Read the scene</span><h2 id="scene-title" data-recording-title>录制前，先看场景</h2></div><span class="badge plain" data-scene-source>未关联任务</span></div>
+            <div class="panel-body">
+              <p data-recording-scenario>还没有关联场景。请先到任务台选择模板和示例，再进入录制台；也可以在此录制一段独立用户音频。</p>
+              <div class="capture-instruction"><b>你要做什么</b><p>你扮演用户，按场景自然说话。点击下方按钮后，只采集你的麦克风声音。场景提示用于指导录制，不会自动执行或朗读。</p></div>
+              <a href="task-console.html#scenario-examples">选择场景与示例 →</a>
+            </div>
+          </section>
+          <section class="panel dark" data-room aria-labelledby="capture-title">
+            <div class="room-head"><div class="room-title"><span class="record-light" data-record-light aria-hidden="true"></span><div><h2 id="capture-title">2 / 录制用户轨</h2><p>本机麦克风 · 助手不自动播报</p></div></div><div class="room-timer" data-room-timer aria-label="录制时长">00:00</div></div>
+            <div class="capture-controls">
+              <p class="capture-status" data-record-status role="status" aria-live="polite">准备好后，点击“开始录用户轨”。</p>
+              <p data-record-next>先确认已获录音授权，戴上耳机，避免环境声或助手外放串入麦克风。</p>
+              <div class="actions"><button class="btn primary" type="button" data-live-record aria-pressed="false">开始录用户轨</button></div>
+              <div class="capture-preview" data-record-preview hidden><h3>3 / 先试听，再提交</h3><audio controls preload="metadata" data-record-audio aria-label="用户录音试听"></audio><p>检查声音是否清晰、台词是否完整。重录会在完成后替换这段未提交录音，不会追加。</p></div>
+              <div class="actions capture-submit"><button class="btn" type="button" data-submit-live disabled>提交用户轨并转写 →</button></div>
+            </div>
+          </section>
+          <section class="panel"><div class="panel-body"><b>录音保存在哪里？</b><p class="muted">停止后暂存在本页，刷新或关闭会丢失。点击提交后才上传到服务端并调用 ASR；上传失败可留在本页重试。同一会话重传会替换该角色音轨并重置待审事件。</p></div></section>
+        </div>
+        <aside class="stack" aria-label="助手角色与音轨导入">
+          <section class="panel">
+            <div class="panel-head"><div><span class="panel-kicker">Assistant role</span><h2>助手声音从哪里来？</h2></div></div>
+            <div class="panel-body"><p><b>真人双轨：</b>另一位录制者扮演助手，参考同一场景独立录音，再在下方导入助手轨。当前页面不会采集对方麦克风。</p><p>两个人应在同一段对话中配合演绎，分别保留同一起点的音轨和开头静音；单人读一句只能得到用户轨，不能作为真实打断证据。</p><p><b>希望助手自动说：</b>到任务台选择脚本合成或混合生产。此处不会调用豆包自动对话。</p><a class="btn ghost" href="#import-tracks">已有助手录音，去导入 ↓</a></div>
+          </section>
+          <section class="panel" id="import-tracks">
+            <div class="panel-head"><div><span class="panel-kicker">Import / Same session</span><h2>导入已有音轨</h2></div></div>
+            <div class="panel-body">
+              <p class="muted">已有双轨时可直接导入，无需再录麦克风。两条音轨请在同一页面完成上传。</p>
+              <div class="field"><label for="assistantTrack">助手轨 · 另一位录制者的声音</label><input id="assistantTrack" type="file" accept="audio/*" data-track-file="assistant"><span class="muted" data-file-label="assistant">未选择文件</span></div>
+              <button class="btn block ghost" type="button" data-upload-track="assistant">上传助手轨并转写</button>
+              <p class="capture-import-status" data-track-upload-status="assistant" role="status">助手轨尚未在此页上传。</p>
+              <div class="divider"></div>
+              <div class="field"><label for="userTrack">用户轨 · 已有录音可直接导入</label><input id="userTrack" type="file" accept="audio/*" data-track-file="user"><span class="muted" data-file-label="user">未选择文件</span></div>
+              <button class="btn block ghost" type="button" data-upload-track="user">上传用户轨并转写</button>
+              <p class="capture-import-status" data-track-upload-status="user" role="status">用户轨尚未在此页上传。</p>
+              <p class="muted">每文件不超过 80 MB。支持 WAV、WebM、MP3、M4A、OGG、MP4；两轨不会自动校正时钟漂移。</p>
+              <a class="btn primary block" data-recording-review hidden>打开此会话质检 →</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/live.js"></script>
+</body>
+</html>

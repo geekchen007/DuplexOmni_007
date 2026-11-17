@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#74151c">
+  <title>小艺新春声场 · 开口就是年味</title>
+  <link rel="stylesheet" href="assets/spring.css">
+</head>
+<body>
+  <div class="festival-app">
+    <header class="festival-top">
+      <a class="festival-brand" href="index.html" aria-label="返回 Signal Desk 总览">
+        <span class="brand-seal" aria-hidden="true">声</span>
+        <span>
+          <strong>小艺新春声场</strong>
+          <small>XIAOYI VOICE FESTIVAL / 2026</small>
+        </span>
+      </a>
+      <div class="festival-status" aria-label="服务状态">
+        <span><i class="status-dot"></i><b data-api-status>连接中</b></span>
+        <span>语音 <b data-speech-status>检查中</b></span>
+        <a href="guide.html#faq">操作指南 / FAQ</a>
+        <a href="index.html">返回工作台</a>
+      </div>
+    </header>
+
+    <main class="festival-main">
+      <section class="hero-grid" aria-label="新春语音玩法">
+        <aside class="mode-rail">
+          <p class="festival-kicker">TWO WAYS TO SAY HAPPY NEW YEAR</p>
+          <h1>开口，<br><em>就是年味。</em></h1>
+          <p class="mode-intro">
+            说一句家乡话，让 AI 猜猜你的年味来自哪里；或提着声波灯笼，连猜三盏新春灯谜。
+          </p>
+
+          <div class="mode-switch" role="group" aria-label="选择玩法">
+            <button class="mode-choice" type="button" data-mode="dialect" aria-pressed="true">
+              <span class="mode-number">壹</span>
+              <span>
+                <strong>乡音猜猜看</strong>
+                <small>一句家乡话，换一张乡音卡</small>
+              </span>
+              <i aria-hidden="true">→</i>
+            </button>
+            <button class="mode-choice" type="button" data-mode="riddle" aria-pressed="false">
+              <span class="mode-number">贰</span>
+              <span>
+                <strong>新春猜灯谜</strong>
+                <small>三盏灯，看看你的福气值</small>
+              </span>
+              <i aria-hidden="true">→</i>
+            </button>
+          </div>
+
+          <div class="mode-note">
+            <span class="note-mark" aria-hidden="true">声</span>
+            <p>
+              点击录音后，音频会发送给豆包实时语音接口完成转写和回应；
+              原始录音不保存。也可以导入录音或直接输入文字。
+            </p>
+          </div>
+        </aside>
+
+        <section class="voice-stage" aria-labelledby="stage-title">
+          <div class="stage-head">
+            <span data-stage-kicker>乡音猜猜看 / DIALECT GUESS</span>
+            <span class="stage-chip" data-stage-chip>AI 趣味猜测</span>
+          </div>
+
+          <div class="sound-lantern" data-lantern>
+            <span class="lantern-orbit orbit-one" aria-hidden="true"></span>
+            <span class="lantern-orbit orbit-two" aria-hidden="true"></span>
+            <span class="lantern-orbit orbit-three" aria-hidden="true"></span>
+            <span class="lantern-string" aria-hidden="true"></span>
+            <span class="lantern-tassel" aria-hidden="true"></span>
+            <div class="lantern-core">
+              <span class="core-label" data-lantern-label>今日一句</span>
+              <h2 id="stage-title" data-lantern-title>乡音闹新春</h2>
+              <p data-lantern-copy>按下说完一句家乡话，看看哪里的灯笼先亮。</p>
+              <span class="core-stamp" aria-hidden="true">福</span>
+            </div>
+          </div>
+
+          <div class="record-zone">
+            <button class="record-button" type="button" data-record aria-pressed="false">
+              <span class="record-icon" aria-hidden="true"></span>
+              <span data-record-label>按下说话</span>
+            </button>
+            <p class="record-status" data-record-status aria-live="polite">
+              5–15 秒就够，说得自然些更容易听出年味。
+            </p>
+          </div>
+
+          <div class="conversation-card">
+            <div class="conversation-head">
+              <label for="spoken-input" data-input-label>听到或输入的一句话</label>
+              <div class="conversation-tools">
+                <button class="text-action" type="button" data-import-voice>导入录音</button>
+                <button class="text-action" type="button" data-example>填入示例</button>
+                <input
+                  type="file"
+                  accept="audio/*,.webm,.wav,.mp3,.m4a,.ogg"
+                  data-voice-file
+                  hidden
+                >
+              </div>
+            </div>
+            <textarea
+              id="spoken-input"
+              data-spoken-input
+              rows="3"
+              maxlength="500"
+              placeholder="比如：阿拉今朝一道去白相，新年要老灵额。"
+            ></textarea>
+            <div class="conversation-extra" data-dialect-extra>
+              <label for="region-hint">
+                <span>再给一点线索？</span>
+                <input id="region-hint" data-region-hint maxlength="80" placeholder="比如：家里过年会包春卷">
+              </label>
+            </div>
+            <div class="conversation-actions">
+              <span class="transcript-note" data-transcript-note>录音会交给豆包 Seeduplex 转写并回应</span>
+              <button class="festival-btn primary" type="button" data-primary-action>
+                点亮乡音灯
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="result-rail" aria-label="活动结果">
+          <section class="result-panel dialect-result" data-dialect-result-panel>
+            <div class="result-heading">
+              <span>乡音结果 / RESULT</span>
+              <span class="source-tag" data-dialect-source>等待开口</span>
+            </div>
+            <div class="result-empty" data-dialect-empty>
+              <span class="empty-lantern" aria-hidden="true"></span>
+              <p>你的乡音卡会出现在这里。</p>
+              <small>地区只是文化线索的趣味推测，不是身份判断。</small>
+            </div>
+            <div class="dialect-card" data-dialect-card hidden>
+              <p class="card-eyebrow">你的年味可能来自</p>
+              <h2 data-result-region>江浙沪吴语文化区</h2>
+              <div class="place-row" data-result-places></div>
+              <div class="confidence">
+                <span>线索匹配度</span>
+                <strong data-result-confidence>78%</strong>
+                <div class="confidence-track"><i data-confidence-bar style="width: 78%"></i></div>
+              </div>
+              <ul class="evidence-list" data-result-evidence></ul>
+              <blockquote data-result-fun-line>一开口，熟悉的年味就有画面了。</blockquote>
+              <div class="blessing">
+                <span>小艺送你的年话</span>
+                <p data-result-blessing>新岁顺遂，侬好我好大家好。</p>
+              </div>
+              <p class="ai-notice" data-result-notice>
+                结果仅为 AI 趣味猜测，不用于识别真实身份或籍贯。
+              </p>
+            </div>
+          </section>
+
+          <section class="result-panel riddle-result" data-riddle-result-panel hidden>
+            <div class="result-heading">
+              <span>灯谜进度 / RIDDLE</span>
+              <span class="source-tag" data-riddle-round>未开始</span>
+            </div>
+            <div class="score-header">
+              <div>
+                <span>福气值</span>
+                <strong data-riddle-score>000</strong>
+              </div>
+              <div>
+                <span>答对</span>
+                <strong data-riddle-correct>0 / 3</strong>
+              </div>
+            </div>
+            <div class="riddle-empty" data-riddle-empty>
+              <span class="riddle-seal" aria-hidden="true">谜</span>
+              <p>三盏灯谜，一盏比一盏有年味。</p>
+              <small>可语音作答，也支持文字输入。</small>
+            </div>
+            <div class="riddle-live" data-riddle-live hidden>
+              <span class="riddle-category" data-riddle-category>春节器物</span>
+              <p class="riddle-prompt" data-riddle-prompt></p>
+              <div class="hint-box" data-hint-box hidden>
+                <span>小提示</span>
+                <p data-riddle-hint></p>
+              </div>
+              <div class="attempt-row">
+                <span>本题剩余 <b data-attempts-left>3</b> 次</span>
+                <button class="text-action" type="button" data-get-hint>求个提示</button>
+              </div>
+              <p class="riddle-feedback" data-riddle-feedback aria-live="polite">
+                想好了就写下答案。
+              </p>
+              <button class="festival-btn dark block" type="button" data-next-riddle hidden>
+                下一盏灯
+              </button>
+            </div>
+            <div class="riddle-final" data-riddle-final hidden>
+              <span class="final-kicker">三盏灯已点亮</span>
+              <strong data-final-score>260</strong>
+              <h3 data-final-grade>福气满堂</h3>
+              <p data-final-copy>会猜也会听，新的一年一定福气满堂。</p>
+              <button class="text-action" type="button" data-restart-riddle>再猜一局</button>
+            </div>
+          </section>
+
+          <section class="reply-player" data-reply-player hidden aria-live="polite">
+            <div class="reply-copy">
+              <span>豆包 Seeduplex / VOICE REPLY</span>
+              <p data-reply-text>豆包正在回应…</p>
+            </div>
+            <audio data-reply-audio controls preload="metadata"></audio>
+          </section>
+
+          <button class="poster-button" type="button" data-poster-button disabled>
+            <span aria-hidden="true">↗</span>
+            <span>
+              <strong>生成我的新春卡</strong>
+              <small>900 × 1440 / 可下载分享</small>
+            </span>
+          </button>
+        </aside>
+      </section>
+
+      <footer class="festival-foot">
+        <span>小艺新春声场 / Signal Desk 特别企划</span>
+        <span>原始录音不保存 · 不用于身份识别 · 仅供节庆娱乐</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="poster-dialog" data-poster-dialog aria-labelledby="poster-title">
+    <div class="poster-modal-head">
+      <div>
+        <span>YOUR NEW YEAR CARD</span>
+        <h2 id="poster-title">新春卡已点亮</h2>
+      </div>
+      <button class="modal-close" type="button" data-close-poster aria-label="关闭新春卡">×</button>
+    </div>
+    <div class="poster-preview">
+      <canvas data-poster-canvas width="900" height="1440" aria-label="新春分享卡预览"></canvas>
+    </div>
+    <div class="poster-modal-actions">
+      <a class="festival-btn primary" data-download-poster download="小艺新春声场.png">
+        下载新春卡
+      </a>
+      <button class="festival-btn ghost" type="button" data-close-poster>继续玩</button>
+    </div>
+  </dialog>
+
+  <div class="festival-toast" role="status" aria-live="polite" data-toast></div>
+  <script src="assets/spring.js"></script>
+</body>
+</html>
+

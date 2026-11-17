@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双轨质检 · Signal Desk</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="qa">
+  <div class="app">
+    <aside class="sidebar" aria-label="生产工作台导航">
+      <a class="brand" href="index.html" aria-label="Signal Desk 首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-copy"><strong>Signal Desk</strong><span>FULL-DUPLEX DATA / P0</span></span>
+      </a>
+      <p class="side-label">生产工作区</p>
+      <nav class="side-nav" aria-label="主要工作台">
+        <a href="index.html"><span class="nav-index">00</span><span class="nav-name">产线总览</span><span class="nav-count">7</span></a>
+        <a href="task-console.html"><span class="nav-index">01</span><span class="nav-name">任务台</span><span class="nav-count">8</span></a>
+        <a href="recording-room.html"><span class="nav-index">02</span><span class="nav-name">录制台</span><span class="nav-count">3</span></a>
+        <a href="qa-workbench.html" aria-current="page"><span class="nav-index">03</span><span class="nav-name">双轨质检</span><span class="nav-count">12</span></a>
+        <a href="release-compiler.html"><span class="nav-index">04</span><span class="nav-name">发布台</span><span class="nav-count">2</span></a>
+        <a href="guide.html"><span class="nav-index">06</span><span class="nav-name">操作指南 / FAQ</span></a>
+      </nav>
+      <div class="side-foot">
+        <b>SESSION / <span data-session-id>加载中</span></b>
+        revision 2<br>
+        align-2 · template@3
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumbs">WORKSPACE / 双轨质检 / NAV-001</div>
+        <div class="timecode">
+          <span>HUMAN REVIEW <strong>R2</strong></span>
+          <span>SESSION <strong data-session-id>加载中</strong></span>
+          <span>LOCK <strong>ETAG 7E3A</strong></span>
+        </div>
+      </header>
+
+      <section class="page-head">
+        <div>
+          <p class="eyebrow">Inspection / Event first</p>
+          <h1>不要听整段，先跳到事件。</h1>
+          <p>双轨、转写和后台状态在同一时间轴上。期望、模拟、真人录制和真实回放分开记录，避免把推测当成观测。</p>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="guide.html#review">质检操作指南</a>
+          <button class="btn ghost" type="button" data-toast="已创建复审任务，原修订与理由码会一起带上。">请求第二复核</button>
+          <button class="btn primary" type="button" data-approve-current>通过当前事件 →</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="qa-toolbar">
+          <div class="actions">
+            <span class="badge signal" data-active-event-badge>事件加载中</span>
+            <span class="badge teal">用户轨 + 助手轨</span>
+            <span class="badge plain blue">origin = <span data-session-origin>unknown</span></span>
+            <span data-session-status></span>
+          </div>
+          <div class="actions">
+            <div class="segmented" role="group" aria-label="监听模式">
+              <button type="button" data-listen-mode aria-pressed="true">混听</button>
+              <button type="button" data-listen-mode aria-pressed="false">独听用户</button>
+              <button type="button" data-listen-mode aria-pressed="false">独听助手</button>
+            </div>
+            <button class="btn ghost" type="button" data-toast="已循环 3.00–4.20 秒窗口；播放偏移会按帧计算。">循环窗口</button>
+          </div>
+        </div>
+
+        <div class="qa-layout">
+          <div class="event-list" role="group" aria-label="事件列表">
+            <div class="event-list-head">Decision points / 5</div>
+            <button class="event-item" type="button" data-event aria-pressed="true">
+              <span class="mono">00:03.000–00:05.300</span>
+              <b>用户改去酒店</b>
+              <span>e1 · correction · yield</span>
+            </button>
+            <button class="event-item" type="button" data-event aria-pressed="false">
+              <span class="mono">00:04.120</span>
+              <b>助手停止旧播报</b>
+              <span>e2 · stop · 目标 3.50–4.00</span>
+            </button>
+            <button class="event-item" type="button" data-event aria-pressed="false">
+              <span class="mono">00:05.300</span>
+              <b>目的地更新</b>
+              <span>e3 · task version 2</span>
+            </button>
+            <button class="event-item" type="button" data-event aria-pressed="false">
+              <span class="mono">00:05.800</span>
+              <b>旧路线晚到</b>
+              <span>e4 · tool result · suppress</span>
+            </button>
+            <button class="event-item" type="button" data-event aria-pressed="false">
+              <span class="mono">00:07.500</span>
+              <b>新路线起播</b>
+              <span>e5 · render · task version 2</span>
+            </button>
+          </div>
+
+          <div class="wave-stage">
+            <div class="ruler" aria-hidden="true">
+              <span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span><span>00:10</span>
+            </div>
+            <div class="track-row">
+              <span class="track-label">助手 / 生成<br>实际播放</span>
+              <div class="wave-lane">
+                <div class="waveform" role="img" data-seed="11" data-bars="96" aria-label="助手轨波形"></div>
+                <span class="playhead" data-playhead style="--play: 42%"></span>
+              </div>
+            </div>
+            <div class="track-row">
+              <span class="track-label">用户 / 真人<br>原始轨</span>
+              <div class="wave-lane user">
+                <div class="waveform" role="img" data-seed="24" data-bars="96" aria-label="用户轨波形"></div>
+                <span class="playhead" data-playhead style="--play: 42%"></span>
+              </div>
+            </div>
+            <div class="event-band" role="img" aria-label="事件带">
+              <i style="--left: 4%; --width: 28%">旧路线播放</i>
+              <i class="correction" style="--left: 30%; --width: 24%">用户纠正</i>
+              <i class="tool" style="--left: 57%; --width: 9%">v1 晚到</i>
+              <i style="--left: 74%; --width: 22%">v2 新路线</i>
+            </div>
+            <input class="scrubber" type="range" min="0" max="100" value="42" data-scrubber aria-label="会话时间轴">
+            <div class="legend" style="margin-top: 9px">
+              <span>助手实际播出</span>
+              <span>用户真人轨</span>
+              <span>工具 / 后台事件</span>
+            </div>
+            <audio class="live-audio" data-live-audio controls preload="metadata" aria-label="双耳合听：用户和助手均居中播放"></audio>
+            <p class="muted">双耳合听：用户和助手都从左右耳播放；原始角色音轨仍独立保存。</p>
+            <div class="decision-context">
+              <div class="context-copy">
+                <span>Visible context at 00:03.000</span>
+                <p>“等等，改去酒店。”</p>
+              </div>
+              <div class="context-facts">
+                <div><span>Target stop</span><strong data-target-stop>未记录</strong></div>
+                <div><span>Observed</span><strong data-observed-stop>未记录</strong></div>
+                <div><span>Task version</span><strong>v1 → v2</strong></div>
+                <div><span>Training view</span><strong>context only</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="qa-inspector" aria-label="事件检查器">
+            <section class="inspector-section">
+              <h2>事件检查器</h2>
+              <p style="margin: 0 0 5px; font: 700 18px/1.2 var(--display)" data-event-title>用户改去酒店</p>
+              <p class="mono muted" style="margin-bottom: 12px" data-event-time>00:03.000–00:05.300</p>
+
+              <div class="field-label" style="margin-bottom: 6px">动作标签</div>
+              <div class="action-grid" role="group" aria-label="动作标签">
+                <button type="button" data-action-label aria-pressed="true">YIELD</button>
+                <button type="button" data-action-label aria-pressed="false">HOLD</button>
+                <button type="button" data-action-label aria-pressed="false">CONTINUE</button>
+                <button type="button" data-action-label aria-pressed="false">BACKCHANNEL</button>
+              </div>
+
+              <div class="divider"></div>
+              <div class="field">
+                <label for="reason">复核理由码</label>
+                <select id="reason">
+                  <option>明确替代目的地</option>
+                  <option>仅附和，不改变任务</option>
+                  <option>语义未完成，继续倾听</option>
+                  <option>旁人说话，不是目标用户</option>
+                </select>
+              </div>
+            </section>
+
+            <section class="inspector-section">
+              <h3>四类观测</h3>
+              <dl class="obs-list">
+                <div><dt>Expected action</dt><dd>yield</dd></div>
+                <div><dt>Expected stop window</dt><dd>3.50–4.00 s</dd></div>
+                <div><dt>Human recorded</dt><dd>stop @ 4.12 s</dd></div>
+                <div><dt>Simulated observation</dt><dd>stop @ 3.76 s</dd></div>
+              </dl>
+              <div class="note" style="margin-top: 10px">
+                观测停播点已写入事件。超出允许窗口时需退回或重跑；当前事件仍需人工确认。
+              </div>
+            </section>
+
+            <section class="inspector-section">
+              <h3>提交修订</h3>
+              <p class="muted" style="font-size: 11px; margin-bottom: 9px">当前锁定 etag 7e3a。若其他人先提交，本次操作返回冲突，不会覆盖其修订。</p>
+              <div class="actions">
+                <button class="btn primary" type="button" data-save-event>保存修订</button>
+                <button class="btn ghost" type="button" data-rework-event>退回重跑</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <div class="grid two" style="margin-top: 16px">
+        <section class="panel">
+          <div class="panel-head">
+            <div><span class="panel-kicker">Transcript context</span><h2>词级转写与可见上下文</h2></div>
+            <span class="badge plain blue">对齐 id: align-2</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>时间</th><th>轨道</th><th>内容 / 状态</th></tr></thead>
+              <tbody data-live-transcript>
+                <tr><td class="mono">00:00.520</td><td>助手</td><td>为您播报前往虹桥机场的路线……</td></tr>
+                <tr><td class="mono">00:03.000</td><td>用户</td><td><strong>等等，</strong>改去酒店。</td></tr>
+                <tr><td class="mono">00:04.120</td><td>助手</td><td><span class="badge signal">停止旧播报</span></td></tr>
+                <tr><td class="mono">00:05.300</td><td>后台</td><td>目的地 = 酒店；task version = 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel dark">
+          <div class="panel-head">
+            <div><span class="panel-kicker">Model signal</span><h2>生成与人工复核</h2></div>
+            <span class="badge ochre">需复核</span>
+          </div>
+          <div class="panel-body">
+            <div class="origin" style="border-color: var(--ochre); background: #1b292b; color: #edf1ec">
+              <b data-model-summary>qwen-flash / 剧本生成</b>
+              <span>结构化剧本由后端校验，事件按实际场景生成，不强制补入导航或工具事件。合成调度结果仍需人工复核。</span>
+            </div>
+            <div class="origin" style="margin-top: 8px; border-color: var(--teal); background: #1b292b; color: #edf1ec">
+              <b data-tts-summary>qwen3-tts-flash / 双音色</b>
+              <span>用户与助手分别渲染，音频解码后按时长排入独立轨道并计算真实停播点。</span>
+            </div>
+            <div class="note" style="margin-top: 12px; background: #273638; border-color: #d2a04b; color: #d9d2bf">
+              模型提示、音色、事件修订和人工理由码都会进入 release lineage。
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+  <script src="assets/live.js?v=qa-centered-20261117"></script>
+</body>
+</html>

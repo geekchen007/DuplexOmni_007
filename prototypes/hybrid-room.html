@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>和豆包自然聊天 · Signal Desk</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="hybrid">
+  <div class="app">
+    <aside class="sidebar" aria-label="生产工作台导航">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-copy"><strong>Signal Desk</strong><span>CONTINUOUS DUPLEX</span></span></a>
+      <p class="side-label">生产工作区</p>
+      <nav class="side-nav" aria-label="主要工作台">
+        <a href="index.html"><span class="nav-index">00</span><span class="nav-name">产线总览</span></a>
+        <a href="task-console.html"><span class="nav-index">01</span><span class="nav-name">选择场景</span></a>
+        <a href="recording-room.html"><span class="nav-index">02</span><span class="nav-name">真人录制台</span></a>
+        <a href="hybrid-room.html" aria-current="page"><span class="nav-index">AI</span><span class="nav-name">真人 × AI 对话</span></a>
+        <a href="qa-workbench.html"><span class="nav-index">03</span><span class="nav-name">双轨质检</span></a>
+        <a href="guide.html#hybrid"><span class="nav-index">?</span><span class="nav-name">交互采集指南</span></a>
+      </nav>
+      <div class="side-foot"><b>CONTINUOUS DUPLEX STREAM</b>真人用户 · 豆包助手<br>持续收音 · 流式播放 · 直接插话</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumbs">WORKSPACE / 混合生产 / <span data-hybrid-session>未开始</span></div><span class="badge teal" data-hybrid-provider>正在检查豆包配置…</span></header>
+      <section class="page-head"><div><p class="eyebrow">Human microphone + Doubao Seeduplex</p><h1>接通后，直接和豆包聊。</h1><p>麦克风持续上传，豆包边生成边播放。自然停顿、附和或插话，无需逐轮录音和发送。助手自动发声，您只需扮演用户。</p></div><a class="btn ghost" href="task-console.html">换一个场景 →</a></section>
+      <div class="record-layout">
+        <div class="stack">
+          <section class="panel"><div class="panel-head"><h2 data-hybrid-title>请先从任务台选择混合生产</h2></div><div class="panel-body"><p data-hybrid-scenario>正在读取关联任务…</p><p class="muted">无需照读用户台词，按自己的节奏说话即可。</p></div></section>
+          <section class="panel dark"><div class="panel-head"><h2>真人用户 ↔ 豆包助手</h2><span class="badge plain" data-hybrid-playing>尚未接通</span></div>
+            <div class="capture-controls">
+              <p class="capture-status" data-hybrid-status role="status" aria-live="polite">加载任务后可开始通话。</p>
+              <p>开始后持续采集麦克风，包括豆包说话期间。请戴耳机，减少助手外放串入用户音轨。</p>
+              <div class="actions"><button class="btn primary" type="button" data-hybrid-start disabled>开始和豆包通话</button><button class="btn" type="button" data-hybrid-mute disabled>静音麦克风</button></div>
+              <p class="muted" data-hybrid-coverage>尚未接通</p>
+              <button class="btn block" type="button" data-hybrid-finish disabled>结束通话并保存双轨 →</button>
+              <a class="btn ghost" data-hybrid-review hidden>打开本次双轨质检 →</a>
+            </div>
+          </section>
+          <section class="panel"><div class="panel-head"><h2>实时对话文字</h2></div><div class="panel-body hybrid-transcript" data-hybrid-transcript><p class="muted" data-hybrid-empty>接通后显示您的实时识别与豆包生成文本。</p></div></section>
+        </div>
+        <aside class="stack">
+          <section class="panel"><div class="panel-head"><h2>一次接通，自然交谈</h2></div><div class="panel-body"><ol class="guide-list"><li>点击开始并允许麦克风，豆包自动开场。助手声音来自豆包，无需真人演绎。</li><li>按自己的节奏回答、停顿或换话题。豆包播放时，您也能说话。</li><li>想附和就说“嗯”“你继续”；想更正就直接说“等一下，我想改成……”。无需选择交互类型。</li><li>暂时不想录音时点击静音；聊完点击结束，保存后进入双轨质检。</li></ol></div></section>
+          <section class="panel"><div class="panel-head"><h2>保存什么，如何复核？</h2></div><div class="panel-body"><p>分别保存真人麦克风轨、浏览器确认播放过的豆包音轨，以及原始流、服务端事件和播放记录。被清空的未播放音频不会混入助手已播放轨。</p><p>用户识别和回复来自同一条豆包持续连接。页面根据豆包识别到发言的通知清空旧播放队列；这不等于已准确区分附和、打断和插问，录后请听音复核。</p><p>时间轴基于浏览器音频时钟，尚未校准设备声学延迟。助手文本为生成全文，可能含未播放的文字，不是逐词播放转写。</p></div></section>
+          <section class="panel"><div class="panel-body"><b>录制与异常保存</b><p>音频持续发送到本地后端与豆包 Seeduplex，密钥仅由服务端读取。单次最长十分钟，请保持页面前台。</p><p>断网或关闭页面后，服务端保留已收到的片段并标为待返工；未上传的音频和播放进度无法恢复。目前不支持断点续聊。</p></div></section>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/live.js?v=duplex-20261117-2"></script>
+  <script src="assets/hybrid.js?v=duplex-20261117-2"></script>
+</body>
+</html>

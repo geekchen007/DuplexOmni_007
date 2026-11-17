@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小艺看世界与看屏幕｜Omni 场景开发 Story</title>
+<style>
+:root{color-scheme:light;--ink:#15243a;--muted:#4c6078;--blue:#174b7a;--line:#d9e2ec;--light:#edf4fa;--red:#ac1931;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+main,header>div,nav>ul,footer{max-width:1110px;margin:auto;padding-inline:clamp(16px,5vw,48px)}
+header{background:#10253e;color:white;border-top:5px solid #c5223d;padding-block:43px 36px}
+header p{max-width:750px;color:#e5edf5;margin-bottom:0}header .meta{color:#bbd0e3;font-size:.88rem;margin:0 0 12px}
+h1,h2,h3{line-height:1.3;margin:0 0 .65em}h1{font-size:clamp(2rem,5vw,3.3rem);letter-spacing:-.035em;margin-bottom:12px}h1 small{display:block;font-size:.48em;font-weight:500;letter-spacing:0;margin-top:10px}
+h2{font-size:clamp(1.43rem,3.5vw,1.85rem)}h3{font-size:1.13rem}p,ul,ol{margin:0 0 1em}a{color:var(--blue);text-underline-offset:.2em}nav{background:var(--paper);border-bottom:1px solid var(--line)}nav ul{display:flex;gap:8px 24px;list-style:none;flex-wrap:wrap;padding-block:12px;margin:auto}nav a{font-weight:650;font-size:.9rem}
+section{padding:31px 0;border-bottom:1px solid var(--line)}section:last-of-type{border-bottom:0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{background:var(--paper);border:1px solid var(--line);padding:18px 21px;border-radius:8px}.card p:last-child,.callout p:last-child,td p:last-child{margin-bottom:0}.label{font-size:.85rem;color:var(--blue);font-weight:700;margin-bottom:7px}.callout{background:var(--light);border-left:3px solid var(--blue);padding:13px 16px;margin:16px 0 0}.callout strong{color:var(--blue)}.priority{color:var(--red);font-weight:750}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:white;margin:12px 0}.table:focus-visible{outline:3px solid var(--blue);outline-offset:2px}table{border-collapse:collapse;width:100%;min-width:570px;text-align:left}th,td{padding:11px 14px;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#e8f0f8;color:#193e62}tr:last-child td{border-bottom:0}td:first-child{font-weight:650}.note,.cite{color:var(--muted);font-size:.88rem}.cite{white-space:nowrap}.timeline{display:grid;gap:0;list-style:none;padding:0;margin:0}.timeline li{display:grid;grid-template-columns:88px 1fr;gap:10px;border-top:1px solid var(--line);padding:10px 0}.timeline time{font-size:.88rem;color:var(--blue);font-weight:700}.timeline p{margin:0}.demo{margin-top:16px}.demo h3{margin-top:0}.demo .note{margin-top:12px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 16px;padding:0;list-style:none;counter-reset:stage}.flow li{background:#e8f0f8;border-top:3px solid #35618a;padding:12px;counter-increment:stage}.flow strong::before{content:counter(stage) ". "}.flow span{display:block;font-size:.88rem;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:7px;background:white;margin:10px 0;padding:10px 15px}summary{font-weight:700;cursor:pointer;color:var(--blue)}details[open] summary{margin-bottom:8px}details ol,details ul{padding-left:1.4em;margin-bottom:4px}.refs li{margin-bottom:5px;overflow-wrap:anywhere}code{font:.88em ui-monospace,monospace;color:#214d76;overflow-wrap:anywhere}footer{padding-block:12px 27px;color:var(--muted);font-size:.85rem}
+@media(max-width:680px){header{padding-block:29px 25px}.cards,.flow{grid-template-columns:1fr}section{padding-block:24px}.timeline li{grid-template-columns:70px 1fr}th,td{padding:9px 11px}}
+@media print{body,header{background:white;color:#18263b}header p,header .meta{color:#18263b}nav{display:none}section{padding-block:15px}.table{overflow:visible}table{min-width:0}.card,tr,.flow li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<p class="meta">小艺 · 产品与研发评审 · 2026 年 11 月 15 日</p>
+<h1>小艺看世界与看屏幕<small>全双工流式 Omni 场景开发 Story</small></h1>
+<p>春节在图库边翻边做新春卡，宠物在镜头前边聊边等抓拍。复用现有入口，验证语音改口、视觉对象、记忆检索和后台任务能否在同一次交互里对齐。</p>
+</div></header>
+<nav aria-label="目录"><ul>
+<li><a href="#scope">立项范围</a></li><li><a href="#evidence">竞品依据</a></li><li><a href="#demos">场景脚本</a></li><li><a href="#development">开发方案</a></li><li><a href="#acceptance">验收与交付</a></li><li><a href="#sources">原始出处</a></li>
+</ul></nav>
+<main>
+<section id="scope">
+<h2>立项范围</h2>
+<div class="cards">
+<article class="card"><p class="label">P0 · 春节运营 · 看屏幕</p><h3>在图库边翻边做新春卡</h3><p>以当前照片为起点，查找此前收藏的素材。用户一边翻图一边改封面，后台更新同一张卡。最终产出可预览和分享的图片卡。</p></article>
+<article class="card"><p class="label">P0 · 宠物互动 · 看世界</p><h3>帮我等它回头</h3><p>用户对准宠物，交代什么画面出现时提醒。中途可修改等待条件，抓拍后再选照片生成头像。手机可继续留在相机或预览界面。</p></article>
+</div>
+<div class="table" tabindex="0" role="region" aria-label="入口与能力范围"><table>
+<thead><tr><th scope="col">现有入口</th><th scope="col">公开能力</th><th scope="col">本期开发和验证</th></tr></thead><tbody>
+<tr><td>小艺看世界</td><td>适配版本可说“小艺你看”或点视频通话入口。支持摄像头实时问答，用户能在小艺思考或回答时开口打断。 <a class="cite" href="#s1">[1]</a></td><td>会话中等待画面事件，处理语音改口并更新触发条件。手动抓拍后把选中的图库照片带给后台任务。</td></tr>
+<tr><td>小艺看屏幕</td><td>按现有识屏对话与伴随式 AI 规划。适配设备和图库页面可双击导航条。手动识屏分析一次截图，部分页面刷新可更新推荐。 <a class="cite" href="#s2">[2]</a> <a class="cite" href="#s3">[3]</a></td><td>绑定“这张”“上一张”，翻页后继续改同一份作品。首版用选图事件或用户触发的识屏快照接入，验证目标机型和图库接口。</td></tr>
+<tr><td>记忆与后台执行</td><td>小艺帮记支持记录屏幕或导入素材。现有后台生成支持部分对话场景。部分折叠机已有小艺分屏操控与合盖后继续执行。 <a class="cite" href="#s4">[4]</a> <a class="cite" href="#s5">[5]</a> <a class="cite" href="#s6">[6]</a></td><td>首版验证两个入口的同会话任务状态。图库读取、草稿预览、分享面板与后续 App 操作按实际接入能力逐项验证。</td></tr>
+</tbody></table></div>
+</section>
+<section id="evidence">
+<h2>竞品依据</h2>
+<div class="table" tabindex="0" role="region" aria-label="竞品证据与取舍"><table><thead><tr><th scope="col">竞品</th><th scope="col">公开产品或技术证据</th><th scope="col">本项目采用的验证点</th></tr></thead><tbody>
+<tr><td>Google Gemini Live</td><td>Guided Vision 提供实时画面描述与主动语音提示。Gemini Live 与 Spark 展示了在同一段语音会话中调用个人上下文并委派后台任务。Android 屏幕自动化按设备、地区、语言和 App 开放。 <a class="cite" href="#s7">[7]</a> <a class="cite" href="#s8">[8]</a> <a class="cite" href="#s9">[9]</a></td><td>视觉条件触发时机、后台运行期间可继续追问。</td></tr>
+<tr><td>OpenAI GPT‑Live</td><td>全双工语音前端可委派后端操作。应用负责取消、权限和任务状态。官方评测案例检查改口后只创建一次正确预约。 <a class="cite" href="#s10">[10]</a> <a class="cite" href="#s11">[11]</a></td><td>停播、更新任务和回执分别记录。用旧结果晚到验证最终状态。</td></tr>
+<tr><td>豆包 / SeedRealtime</td><td>消费者版手机助手展示了识屏办事、本地检索和部分 App 操作。SeedRealtime 是另行发布的原生音视频全双工模型，演示视觉变化提醒。豆包披露 2026 年除夕生成逾 5,000 万张新春头像、1 亿条祝福。该数字为活动生成量。 <a class="cite" href="#s12">[12]</a> <a class="cite" href="#s13">[13]</a> <a class="cite" href="#s14">[14]</a></td><td>用节庆作品做入口，检验翻页改稿与现场多人插话。</td></tr>
+<tr><td>Apple Siri AI / Meta Muse</td><td>Siri AI Beta 展示屏幕感知、个人上下文及 App Intents。Meta Muse 在美国开始推出实时语音，眼镜上的 Muse 语音仍按官方发布节奏推进。 <a class="cite" href="#s15">[15]</a> <a class="cite" href="#s16">[16]</a> <a class="cite" href="#s17">[17]</a></td><td>对标当前页面的动作交付，以及耳边连续交互。</td></tr>
+<tr><td>Furbo / Petcube / SmartThings</td><td>Furbo 支持吠叫提醒、录像和双向音频。Petcube 用声音与动作检测生成视频日记。SmartThings 展示了宠物场景的设备联动。 <a class="cite" href="#s18">[18]</a> <a class="cite" href="#s19">[19]</a> <a class="cite" href="#s20">[20]</a></td><td>回放事件要能跳到原始片段，远程互动要能交给主人接手。</td></tr>
+</tbody></table></div>
+<p class="note">竞品能力来自公开资料，组合场景仍需使用同一素材和任务脚本实测。</p>
+</section>
+<section id="demos">
+<h2>场景脚本</h2>
+<article class="card demo">
+<p class="label">春节 · 看屏幕 · 约 60 秒</p><h3>从图库的一张照片开始</h3>
+<ol class="timeline">
+<li><time>0–15 秒</time><p>在图库打开照片 A，双击导航条，点活动建议入口「用这张做新春卡」。用户说“用这张做封面，再找去年我收藏的同一桌照片”。小艺固定 A，并列出带时间与缩略图的候选。</p></li>
+<li><time>15–40 秒</time><p>用户翻到照片 B，在小艺播报时插话“等等，现在这张做封面，刚才那张放里面”。小艺停播、绑定 B 为封面、A 为内页并更新同一稿。预设早先启动的 A 封面任务此时才返回。</p></li>
+<li><time>40–60 秒</time><p>预览展示 B 封面和 A 内页，用户确认后打开系统分享面板。扩展版让用户选中奶奶说的粤语祝福，加普通话字幕和原声。</p></li>
+</ol>
+<p class="note">真实入口和图库页面为演示基线。首版素材来自用户选定的相册或受控素材库，按照片标识绑定。若只有识屏快照，翻页后由用户重新选取。分享行为由用户在分享面板完成。</p>
+</article>
+<article class="card demo">
+<p class="label">宠物 · 看世界 · 约 60 秒</p><h3>镜头继续看，提醒条件随时改</h3>
+<ol class="timeline">
+<li><time>0–15 秒</time><p>用户说“小艺你看”，把镜头对准宠物。“它看镜头的时候提醒我。”小艺在会话内开始等待。</p></li>
+<li><time>15–40 秒</time><p>宠物尚未满足触发条件时，用户插话“等等，改成它走到灯笼旁边再叫我”。先出现回头，再出现走到灯笼旁的画面。小艺只在第二个事件有效时提示一次。</p></li>
+<li><time>40–60 秒</time><p>用户手动拍照并选中照片，再说“用这张做个新春头像”。原型把照片交给后台，返回可保存或分享的预览。</p></li>
+</ol>
+<p class="note">首版支持“朝镜头转头”和“进入指定区域”。演示准备可重复播放的宠物片段，现场接入真机摄像头用于交互确认。用户可以停掉等待任务。</p>
+</article>
+<details>
+<summary>扩展场景与依赖</summary>
+<ul>
+<li><strong>年夜饭 · 看世界</strong>　镜头对准面团，问“跟去年保存的做法一样吗？今天改成六个人”。用已保存菜谱核对并更新份量，写入备忘。</li>
+<li><strong>返程 · 看屏幕</strong>　在适配行程详情页说“按这张票做个到站提醒，提前 40 分钟”。提取车次、日期和站名，展示后交给真实待办或提醒服务。</li>
+<li><strong>远程看宠 · 看屏幕</strong>　在智慧生活回放页问“刚才叼黄色球那次在哪？只留回头那五秒”。标明录像时间并打开直播或对讲入口。部分海雀设备已有 App 内对讲，识屏适配、回放事件索引和剪辑为待接入项。 <a class="cite" href="#s21">[21]</a></li>
+<li><strong>巴塞罗那换厅 · 看世界</strong>　现场西语通知和告示对应旧邀约。用户插话“先去 2 号展台，提醒改到三点半，消息先别发”。路线、日历和草稿分别更新，日历在确认后写入。</li>
+<li><strong>课堂 · 后续验证</strong>　播放受控外语课程，用户插话问刚才一句并要求存笔记。验证音频流、私下答复和笔记操作的并行。台大 COOL 已提供双语字幕与 AI 问答作为对标。 <a class="cite" href="#s22">[22]</a></li>
+</ul>
+</details>
+</section>
+<section id="development">
+<h2>开发方案</h2>
+<ol class="flow" aria-label="从交互到提交的四步流程">
+<li><strong>采集与绑定</strong><span>保留语音、帧或屏幕选区的时间和对象标识。</span></li>
+<li><strong>实时交互</strong><span>识别打断、补充和取消。有效插话触发停播。</span></li>
+<li><strong>检索与执行</strong><span>并行查询授权素材，更新任务条件和草稿。</span></li>
+<li><strong>提交与回执</strong><span>校验最新意图，展示来源、状态与最终结果。</span></li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="开发任务与交付"><table><thead><tr><th scope="col">开发任务</th><th scope="col">行为约定</th><th scope="col">建议协作</th></tr></thead><tbody>
+<tr><td>接入两个入口</td><td>看世界接授权摄像头帧或定位事件。看屏幕先接图库选图或一次识屏快照。语音中的“这张”按发话时的页面或明确指向绑定，指代冲突时确认。</td><td>端侧、小艺入口、图库</td></tr>
+<tr><td>全双工与事件提示</td><td>停播和改任务分开处理。用户插话可改条件，电视、旁人和宠物声作为干扰测试。只有在对应条件仍有效、事件足够清晰时才提示，避免打断用户正在说的话。</td><td>Omni 语音、视觉</td></tr>
+<tr><td>授权检索</td><td>先查用户选定的相册或小艺帮记接入范围。记录素材标识、时间和来源。相似候选由用户选定，一个任务内保留已选素材。</td><td>图库、小艺帮记、检索</td></tr>
+<tr><td>后台任务与 App 动作</td><td>每个任务保存 <code>task_id</code>、指令版本、对象和结果。改口使旧版本失效，回调仅能更新匹配的草稿。提交前按最新版本校验；重试用同一幂等键，等实际回执后再报成功。</td><td>Agent、系统服务、合作 App</td></tr>
+<tr><td>状态与运营呈现</td><td>卡片显示取材、生成、待确认或已完成。春节入口放在图库选图后的快捷操作中，兼顾活动曝光和作品回收。对讲、日历等扩展动作接入后单独做回执校验。</td><td>体验设计、运营、测试</td></tr>
+</tbody></table></div>
+<div class="callout"><p><strong>首版接入顺序</strong>　先用系统或合作 App 已提供的服务完成读取、预览、保存和分享跳转。后台 GUI 操作仅在选定机型、页面和权限实际验证后纳入。首版把摄像头事件与图库成卡做成各自可演示的完整链路。</p></div>
+</section>
+<section id="acceptance">
+<h2>验收与交付</h2>
+<p>以下为原型建议门槛。用相同素材跑现有分步流程和原型，记录用户口令、识别对象、后台结果和最终页面。对标时使用公开可访问的竞品入口。全双工评测应同时验证交互过程与任务结果。 <a class="cite" href="#s11">[11]</a> <a class="cite" href="#s23">[23]</a></p>
+<div class="table" tabindex="0" role="region" aria-label="原型验收指标"><table><thead><tr><th scope="col">验收项</th><th scope="col">检查方法与预期</th></tr></thead><tbody>
+<tr><td>有效插话</td><td>用户明确打断的起点到旧播报实际停止，建议以 P95 ≤ 300 ms 作为原型目标。另统计背景人声、笑声、宠物叫声造成的误打断。</td></tr>
+<tr><td>看屏幕选图</td><td>用 A→B→C 翻页、快速翻页和回翻覆盖“这张”和“上一张”。以实际预览中的素材 ID 判定，每个明确指令对应正确图片。</td></tr>
+<tr><td>看世界触发</td><td>记录事件命中、漏报、误报与首次提示延迟。固定的改口用例中，旧条件命中时无提示，新条件出现后只提示一次。</td></tr>
+<tr><td>执行正确性</td><td>覆盖旧回调晚到、重复回调、临提交改口与取消。固定验收集中错误提交、重复写入和未确认对外发送次数均为 0。</td></tr>
+<tr><td>体验与运营</td><td>两条链路记录完成时间和手动步骤。春节跟踪起编到成卡率、成卡后主动分享率。宠物跟踪可用抓拍完成率、提示时机评价和复访率。</td></tr>
+</tbody></table></div>
+<div class="cards">
+<article class="card"><h3>阶段一 · 双入口原型</h3><p>交付两条真机 Demo、受控相册和摄像头事件素材、后台晚到注入开关、交互日志与验收脚本。</p></article>
+<article class="card"><h3>阶段二 · 扩展与回归</h3><p>按入口适配结果接粤语原声卡、海雀回放或日历。将错图、误打断、旧状态覆盖和错误 App 回执加入 Harness 回归。</p></article>
+</div>
+</section>
+<section id="sources">
+<h2>原始出处</h2>
+<details class="refs" open><summary>小艺能力边界与竞品公开证据</summary>
+<ol>
+<li id="s1"><a href="https://consumer.huawei.com/cn/support/content/zh-cn16053374/">华为 · 小艺看世界入口与实时交互</a></li>
+<li id="s2"><a href="https://consumer.huawei.com/cn/harmonyos-next/">华为 · HarmonyOS 识屏对话</a></li>
+<li id="s3"><a href="https://consumer.huawei.com/cn/support/content/zh-cn16093961/">华为 · 伴随式 AI 基础服务及手动识屏</a> · <a href="https://consumer.huawei.com/cn/support/content/zh-cn16094008/">伴随式 AI 功能介绍</a></li>
+<li id="s4"><a href="https://consumer.huawei.com/cn/support/content/zh-cn16091809/">华为 · 小艺帮记</a></li>
+<li id="s5"><a href="https://consumer.huawei.com/cn/support/content/zh-cn16115008/">华为 · 小艺后台生成内容</a></li>
+<li id="s6"><a href="https://consumer.huawei.com/cn/support/content/zh-cn16075807/">华为 · 折叠机小艺帮帮忙</a></li>
+<li id="s7"><a href="https://blog.google/innovation-and-ai/products/gemini-app/guided-vision-gemini-live/">Google · Guided Vision in Gemini Live</a></li>
+<li id="s8"><a href="https://blog.google/innovation-and-ai/products/gemini-app/productivity-features-gemini-live/">Google · Gemini Live 与 Spark</a></li>
+<li id="s9"><a href="https://support.google.com/gemini/answer/16940971">Google · Android 屏幕自动化支持范围</a></li>
+<li id="s10"><a href="https://developers.openai.com/api/docs/guides/live">OpenAI · GPT-Live 与后台委派</a></li>
+<li id="s11"><a href="https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation">OpenAI · GPT-Live 评测指南</a></li>
+<li id="s12"><a href="https://www.chinanews.com/cj/2026/09-14/10696280.shtml">中新网 · 豆包手机助手消费者版本</a></li>
+<li id="s13"><a href="https://seed.bytedance.com/en/seedrealtime">字节跳动 Seed · SeedRealtime</a></li>
+<li id="s14"><a href="https://www3.xinhuanet.com/tech/20260217/66a743e37e84406097bad8f2424d6ba9/c.html">新华网 · 豆包除夕 AI 活动数据</a></li>
+<li id="s15"><a href="https://www.apple.com/newsroom/2026/09/siri-ai-a-profoundly-more-capable-and-personal-assistant-is-here/">Apple · Siri AI 产品介绍</a></li>
+<li id="s16"><a href="https://developer.apple.com/news/?id=gdk2umrf">Apple Developer · Siri AI / App Intents 开发者预览</a></li>
+<li id="s17"><a href="https://about.fb.com/news/2026/11/introducing-muse-ai-voice-expressive-avatars/">Meta · Muse Realtime Voice</a></li>
+<li id="s18"><a href="https://help.furbo.com/hc/en-gb/articles/17462739016089-Furbo-Nanny-Plans-and-Pricing">Furbo · Furbo Nanny 功能</a></li>
+<li id="s19"><a href="https://petcube.com/news/meet-petcube-daily-diary/">Petcube · Daily Diary</a></li>
+<li id="s20"><a href="https://www.samsung.com/uk/home-appliances/smartthings/pet-care/">Samsung · SmartThings Pet Care</a></li>
+<li id="s21"><a href="https://consumer.huawei.com/cn/support/content/zh-cn00761537/">华为 · 海雀摄像头双向对讲</a></li>
+<li id="s22"><a href="https://aiinsight.ntu.edu.tw/zh-TW/posts/21">台大教务处 · COOL AI 学习伙伴</a></li>
+<li id="s23"><a href="https://arxiv.org/abs/2604.04847">Full-Duplex-Bench-v3 · 真实语音与多步工具评测</a></li>
+</ol></details>
+</section>
+</main>
+<footer>小艺看世界与看屏幕 · Omni 场景开发 Story</footer>
+</body>
+</html>

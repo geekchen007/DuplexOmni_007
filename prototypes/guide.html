@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>操作指南与常见问题 · Signal Desk</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="guide">
+  <div class="app">
+    <aside class="sidebar" aria-label="生产工作台导航">
+      <a class="brand" href="index.html" aria-label="Signal Desk 首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-copy"><strong>Signal Desk</strong><span>FULL-DUPLEX DATA / P0</span></span>
+      </a>
+      <p class="side-label">生产工作区</p>
+      <nav class="side-nav" aria-label="主要工作台">
+        <a href="index.html"><span class="nav-index">00</span><span class="nav-name">产线总览</span></a>
+        <a href="task-console.html"><span class="nav-index">01</span><span class="nav-name">任务台</span></a>
+        <a href="recording-room.html"><span class="nav-index">02</span><span class="nav-name">录制台</span></a>
+        <a href="qa-workbench.html"><span class="nav-index">03</span><span class="nav-name">双轨质检</span></a>
+        <a href="release-compiler.html"><span class="nav-index">04</span><span class="nav-name">发布台</span></a>
+        <a href="spring-festival.html"><span class="nav-index">05</span><span class="nav-name">新春声场</span></a>
+        <a href="guide.html" aria-current="page"><span class="nav-index">06</span><span class="nav-name">操作指南 / FAQ</span></a>
+      </nav>
+      <div class="side-foot"><b>GETTING STARTED / P0</b>先完成一条样本<br>再扩大生产规模</div>
+    </aside>
+    <main class="main guide">
+      <header class="topbar"><div class="crumbs">WORKSPACE / 帮助中心 / 操作指南</div><span class="badge teal">新手起步</span></header>
+      <section class="page-head">
+        <div>
+          <p class="eyebrow">Field guide / Capture to release</p>
+          <h1>从第一条录音，到可用数据。</h1>
+          <p>选择真人录制或脚本合成，完成音轨检查与事件复核，最后下载发布包。本指南按当前 P0 的实际操作编写。</p>
+        </div>
+        <div class="actions"><a class="btn primary" href="task-console.html">去创建任务 →</a></div>
+      </section>
+      <nav class="actions guide-toc" aria-label="指南章节">
+        <a class="btn ghost" href="#prepare">开始前准备</a>
+        <a class="btn ghost" href="#collection-modes">采集方式怎么选</a>
+        <a class="btn ghost" href="#recording">真人录制</a>
+        <a class="btn ghost" href="#import">双轨导入</a>
+        <a class="btn ghost" href="#synthesis">脚本合成</a>
+        <a class="btn ghost" href="#hybrid">真人 × AI 对话</a>
+        <a class="btn ghost" href="#review">质检与发布</a>
+        <a class="btn ghost" href="#faq">常见问题</a>
+      </nav>
+      <div class="stack">
+        <section class="panel" id="collection-modes">
+          <div class="panel-head"><div><span class="panel-kicker">Collection / Source and interaction</span><h2>三类声音来源，不等于只有三种采集方式</h2></div></div>
+          <div class="panel-body">
+            <p>“真人双轨、脚本合成、混合生产”是本项目的声音来源分类，不是行业统一且穷尽的三种模式。设计采集任务时，还要明确：谁发声、谁控制助手、谁先开场、是实时交互还是离线渲染。</p>
+            <div class="table-wrap"><table><thead><tr><th>采集或评测方式</th><th>角色与适用场景</th><th>当前支持情况</th></tr></thead><tbody>
+              <tr><td>双人自然对话 / 角色演绎</td><td>两个真人分别录音；适合收集自然停顿、附和、重叠和任务改口。</td><td>通过真人双轨导入；网页只录本机用户麦克风。</td></tr>
+              <tr><td>Wizard-of-Oz</td><td>真人在后台控制或扮演助手，用户与助手界面交流；助手声音可以由真人或 TTS 提供。</td><td>有相似角色采集能力，尚无专用后台控制台。</td></tr>
+              <tr><td>AI 引导采集 / 人机对话</td><td>豆包自动开场，真人自然回答、附和或插话。</td><td>选择混合生产进入持续流式双向语音连接，判停由豆包处理。</td></tr>
+              <tr><td>剧本合成 / 模型自对话</td><td>生成双方台词并用 TTS 渲染；适合定向覆盖和对照样本。</td><td>支持脚本合成；合成事件仍需人工复核。</td></tr>
+              <tr><td>离线混合与替换</td><td>真人用户轨配合预先生成的助手轨，适合控制台词的离线样本。</td><td>属于旧的离线流程；任务台的混合生产现已改为真人 × AI 对话，不再生成双方 TTS。</td></tr>
+              <tr><td>经授权的真实交互日志</td><td>从实际服务会话中筛选、脱敏和标注；覆盖真实错误与长尾表达。</td><td>已有音轨可导入；未接入自动日志采集。</td></tr>
+              <tr><td>固定录音回放评测</td><td>自动回放用户轨，模型实时回复；用于可重复比较模型行为，不能当成新的真人交互。</td><td>豆包接入文档提供方案与单句示例，完整回放评测待接入。</td></tr>
+            </tbody></table></div>
+            <h3>您说的“点开助手，它主动带我聊”怎么设计？</h3>
+            <ol class="guide-list"><li>用户选择话题并点击开始，助手自动播放开场问题。</li><li>真人自然回答，助手根据回答一次追问一个问题，允许停顿、打断、换话题和结束。</li><li>分别保存真人麦克风轨与助手实际播放轨，并记录时间轴、模型版本和用户结束动作。</li><li>录后试听和标注，再决定进入训练还是评测；模型回复本身不能直接视为正确答案。</li></ol>
+            <p class="note">混合生产开始一次即可持续聊天，麦克风在播放时保持开启。页面按豆包识别通知清空旧播放队列，具体交互语义仍需录后复核。脚本合成可用于定向覆盖稀有事件。</p>
+            <p>参考采集方法：<a href="https://aclanthology.org/D19-1459/">Taskmaster 的 Wizard-of-Oz 与自编对话</a>；<a href="https://aclanthology.org/2020.lrec-1.77/">VACW 的真实人机语音交互</a>。两者也说明声音来源与交互组织方式需要分别描述。</p>
+          </div>
+        </section>
+        <section class="panel" id="prepare">
+          <div class="panel-head"><div><span class="panel-kicker">00 / Before you start</span><h2>先准备，再生产</h2></div></div>
+          <div class="panel-body">
+            <ul class="guide-list">
+              <li><b>打开服务地址：</b>由项目目录运行 <code>.\run.ps1</code>，访问 <a href="/">http://127.0.0.1:8000/</a>。不要双击 HTML 文件打开；远程录音请使用 HTTPS。</li>
+              <li><b>确认服务：</b><a href="/api/health">检查后端与模型配置</a>，并用 <a href="/api/system/ffmpeg">音频转换检查</a>确认 FFmpeg 可用。配置成功不代表额度或调用权限正常，以实际请求结果为准。</li>
+              <li><b>录制准备：</b>确认参与者同意录音及数据用途；使用耳机，在安静环境下试录，避免助手声音从扬声器串入用户麦克风。只上传已获授权的内容。</li>
+              <li><b>选择路线：</b>“真人双轨”由两位真人演绎；“脚本合成”由 TTS 渲染双方台词；“混合生产”由你真实回答、AI 根据上下文生成并播放助手回复。豆包回归则回放已有用户录音，与新的真人交互采集不同。</li>
+            </ul>
+            <div class="note">页面中的设备自检、同步和配额等部分仍是设计样例。实际可用流程以本页步骤及上传、生成、复核结果为准。</div>
+          </div>
+        </section>
+        <div class="grid two">
+          <section class="panel" id="recording">
+            <div class="panel-head"><div><span class="panel-kicker">01 / Microphone capture</span><h2>录制一条真人用户轨</h2></div><a class="btn ghost" href="recording-room.html">打开录制台 →</a></div>
+            <div class="panel-body">
+              <ol class="guide-list">
+                <li>在<a href="task-console.html">任务台</a>选择“真人双轨”，填写场景；也可从<a href="task-console.html#scenario-examples">每个场景的 3 条示例</a>中选一条作为录制脚本。点击“发布批次”，进入关联任务的录制台。</li>
+                <li>在录制区上方核对关联场景，点击“开始录用户轨”，允许访问麦克风。按场景自然说话；页面不会自动播报助手，也不会连接另一位录制者。</li>
+                <li>点击“停止录音”，使用出现的播放器试听，检查声音和台词。当前录音只在浏览器内；离开或刷新页面会丢失未提交的录音。</li>
+                <li>需要助手声音时先导入助手轨；确认后点击“提交用户轨并转写”，等待自动进入该会话的质检。仅提交用户轨会用静音补齐另一轨。</li>
+              </ol>
+              <div class="note">需要完整双人数据时，请由两人配合同一段对话，独立录音并保留同一起点；也可按“双轨导入”上传已有音轨。“重录用户轨”会重新开始，完成后替换本页尚未提交的录音。</div>
+            </div>
+          </section>
+          <section class="panel" id="import">
+            <div class="panel-head"><div><span class="panel-kicker">02 / Existing audio</span><h2>导入两条独立音轨</h2></div><span class="badge teal">已有录音</span></div>
+            <div class="panel-body">
+              <ol class="guide-list">
+                <li>准备来自同一会话、相同起点的用户轨和助手轨。保留开头静音，不要分别裁剪，否则会破坏时间对应关系。</li>
+                <li>从真人任务进入<a href="recording-room.html">录制台</a>。在“助手轨文件”选择文件，点击“上传助手轨并转写”，等待成功提示。</li>
+                <li>在同一页面选择“用户轨文件”，点击“上传用户轨并转写”，等待成功提示。两次上传必须留在同一页面，避免创建不同会话。</li>
+                <li>两轨上传完成后，点击导入区的“打开此会话质检”，核对会话和音轨。不要直接打开默认质检页，它可能选中其他合成会话。</li>
+              </ol>
+              <div class="note">支持 WAV、WebM、MP3、M4A、OGG、MP4，每个文件不超过 80 MB。系统转为 24 kHz WAV，并按起点混合；不自动校正双端时钟漂移。两轨全部上传后再开始复核。</div>
+            </div>
+          </section>
+        </div>
+        <section class="panel" id="synthesis">
+          <div class="panel-head"><div><span class="panel-kicker">03 / Script synthesis</span><h2>用场景生成双角色语音</h2></div><a class="btn ghost" href="task-console.html">打开任务台 →</a></div>
+          <div class="panel-body">
+            <ol class="guide-list">
+              <li>选择“脚本合成”。首次使用建议选择中文场景；当前生成提示主要针对简体中文。</li>
+              <li>选择交互配方，默认“丰富交互”要求附和、打断、插问和等待，生成 8–12 轮。也可定向选择单一行为；附和和等待专用模板会默认选择对应配方。</li>
+              <li>填写场景，说明助手正在做什么、用户何时插话、期望如何响应。任务台的<a href="task-console.html#scenario-examples">场景库</a>现有 20 个模板，每个场景各 3 条示例，共 60 条。先选择模板，再点击“填入场景提示”，也可自行修改。</li>
+              <li>点击“发布批次”或“创建真实模型批次”。系统先生成剧本，再合成两个角色音轨；保持页面打开，等待自动进入质检，耗时随服务响应而变化。</li>
+              <li>试听混音与独立轨，核对台词、角色、打断重叠及事件。合成成功只表示音频生成完成，仍需逐条人工复核。</li>
+            </ol>
+            <div class="note">合成时，附和与插话必须有音轨重叠；附和保留助手音频，打断与插问按计划截断助手，等待配方保留说话前的静音间隔。缺少要求的行为时会重试或报错，不用虚构事件补标签。这些是调度构造结果，不是实际模型停播测量。</div>
+            <h3>20 个场景，按 5 类查找</h3>
+            <ul class="guide-list"><li>出行与预订：路线改口、取消路线、酒店预订、餐厅订位。</li><li>生活服务：点餐与外卖、购物比较、快递与配送查询、售后与退换。</li><li>效率与设备：日程改期、提醒与待办、智能家居控制、音乐与播报控制。</li><li>信息与讲解：天气与出行建议、知识问答与解释、烹饪步骤指导、学习辅导。</li><li>自然对话与双工：附和与继续播报、犹豫停顿与等待、话题切换与恢复、助手主动引导聊天。</li></ul>
+            <p class="muted">订位、下单和设备控制均为演绎或对话台词，不代表连接了真实业务工具。“助手主动引导聊天”可用于脚本合成，也可选择混合生产让 AI 开场、真人自然回答。</p>
+          </div>
+        </section>
+        <section class="panel" id="hybrid">
+          <div class="panel-head"><div><span class="panel-kicker">Human × AI / Continuous duplex stream</span><h2>混合生产：你和豆包持续聊天</h2></div><a class="btn ghost" href="task-console.html">选择混合生产 →</a></div>
+          <div class="panel-body"><ol class="guide-list"><li>选择混合生产、场景和示例进入采集页。戴耳机，点击“开始和豆包通话”并允许麦克风，豆包自动开场。</li><li>直接回答、停顿、附和或插话。麦克风持续上传，豆包音频边生成边播放，无需逐轮发送。</li><li>暂时不录音时点击静音，可随时恢复。豆包识别到您开始说话时，页面清空旧播放队列。</li><li>点击“结束通话并保存双轨”，保存后进入质检。异常断开时通过本次质检链接检查已保留片段。</li></ol>
+          <p>系统保存真人用户轨、助手已播放轨、原始音频流与服务端事件。助手未播放部分不会混入已播放轨；生成全文会标记是否截断，尚未逐词对齐。</p>
+          <p>混合生产使用服务端 <code>DOUBAO_ENV_FILE</code> 指向的配置，默认 <code>D:\AI_ProjX\.env\env.doubao.txt</code>。密钥只在后端读取；无需配置 Qwen 模型即可与豆包对话。脚本合成仍使用 DashScope。</p>
+          <p class="note">持续流式连接不代表已准确区分附和、打断和插问，所有事件需人工复核。浏览器音频时间轴尚未做声学延迟校准。单次最多十分钟，暂不支持断点续聊。网络中断保留服务端已收到的片段并标为待返工。</p></div>
+        </section>
+        <section class="panel" id="review">
+          <div class="panel-head"><div><span class="panel-kicker">04 / Review and release</span><h2>复核通过后，编译发布包</h2></div><a class="btn ghost" href="release-compiler.html">打开发布台 →</a></div>
+          <div class="panel-body">
+            <ol class="guide-list">
+              <li>在双轨质检核对会话标识，播放混音；按需分别监听用户轨和助手轨，检查串音、缺音和重叠位置。</li>
+              <li>逐个选择左侧事件，核对转写、时间范围及期望动作。<code>continue</code> 继续、<code>hold</code> 等待、<code>yield</code> 让出、<code>backchannel</code> 附和、<code>suppress</code> 抑制旧结果。</li>
+              <li>动作需要调整时选择正确动作，点击“保存修订”；此时事件仍待审。确认后点击“通过当前事件”。有问题则退回返工；不要为了发布直接通过。</li>
+              <li>所有事件通过后，进入发布台，逐项核实冻结条件并勾选。点击顶部发布按钮，完成后点击“下载 ZIP”。当前网页发布固定收集中文（zh-CN）已通过会话，不只收集最近一次任务。</li>
+              <li>解压核对 <code>manifest.jsonl</code>、<code>events.jsonl</code>、<code>checksums.sha256</code>、<code>summary.json</code> 及 <code>audio/</code> 中的音频。保留发布包与哈希用于追溯。</li>
+            </ol>
+            <div class="note">冻结条件勾选是操作确认，不能替代实际授权、切分隔离和人工审计。后端会检查可发布会话和音频文件，页面上的设计指标不应作为验收证据。</div>
+          </div>
+        </section>
+        <section class="panel" id="faq">
+          <div class="panel-head"><div><span class="panel-kicker">Help / Frequently asked questions</span><h2>常见问题与答案</h2></div><span class="badge plain">点击问题展开</span></div>
+          <div class="guide-faq">
+            <details open><summary>第一次使用，应该从哪里开始？</summary><p>先检查服务与模型配置，在任务台选“脚本合成”，用一条中文场景跑通生成、事件复核和发布。需要采集真人声音时，再选“真人双轨”，按上面的录制或导入步骤操作。</p></details>
+            <details><summary>浏览器无法访问麦克风怎么办？</summary><p>使用本机 localhost / 127.0.0.1 或 HTTPS 地址，在浏览器站点设置中允许麦克风，并检查系统麦克风权限、输入设备及占用情况。仍不可用时，用录制台的文件导入入口上传已录好的音频。</p></details>
+            <details><summary>“重录用户轨”是接着录吗？刷新后还能找回吗？</summary><p>会开启一段新的录音，完成后替换本页原录音，不会追加。停止后先试听并提交再离开；未提交的录音仅存于当前页面，刷新后不能恢复。当前没有录音断点续传能力。</p></details>
+            <details><summary>为什么只有用户声音，助手轨没有声音？</summary><p>麦克风入口只录用户轨，另一轨会暂时补静音。需要独立上传真实助手轨；不要将静音补齐当成完整双人录制，也不要让助手外放混入用户麦克风。</p></details>
+            <details><summary>音频上传失败或提示格式不支持怎么办？</summary><p>检查文件不为空、单文件不超过 80 MB、扩展名为支持的音频格式，并确认服务端 FFmpeg 可用。损坏文件请重新导出；可优先尝试 WAV。只修改扩展名不能转换音频格式。</p></details>
+            <details><summary>上传成功了，为什么没有转写或转写不准确？</summary><p>音频上传和 ASR 是两个环节，ASR 失败时仍可能保留音频。先试听是否有清晰人声，再检查模型权限、额度和网络；会话信息中的 asr_warning 可帮助定位错误。当前真人转写按整轨展示，并非逐词对齐。重传会重置待审事件，请在复核前处理。</p></details>
+            <details><summary>合成一直等待，或提示 DashScope 未配置怎么办？</summary><p>先查看页面的具体错误。请服务维护者核对后端 DashScope 配置、模型调用权限、额度与网络，配置变更后重启服务。生成期间避免重复点击；失败后先在总览查看是否已有会话，再决定重试。不要把 API Key 填进场景或录音内容。</p></details>
+            <details><summary>可以重新上传或返录吗，会覆盖已有内容吗？</summary><p>可以，但同一会话、同一角色重新上传会替换当前音轨，并重建待审事件。若要保留旧版本，请从任务台重新进入录制台创建新会话，不要带旧 session 参数。上传未完成前不要离开页面。</p></details>
+            <details><summary>保存修订后，为什么还不能发布？</summary><p>“保存修订”会把事件保留为待审。需要逐个点击“通过当前事件”，确保全部事件通过，再核实发布台冻结条件。若仍提示没有可发布会话，检查会话语言；当前网页发布只收集 zh-CN 会话。</p></details>
+            <details><summary>出现 revision conflict / 修订冲突怎么办？</summary><p>其他页面或审核者已修改同一事件。记下尚未保存的修改，刷新获取最新版本，重新检查后再保存；不要在旧页面连续重试覆盖他人结果。</p></details>
+            <details><summary>导入后打开质检，为什么看到另一个会话？</summary><p>默认质检页优先选已有合成会话。请使用录制台导入区的“打开此会话质检”，该入口会携带正确会话 ID。合成完成和麦克风提交成功也会自动跳转到对应会话。</p></details>
+            <details><summary>录音会保存在哪里？会发送给模型服务吗？</summary><p>录音提交后保存在本地服务 runtime/media/sessions/。普通录制台使用 DashScope 转写，脚本合成也调用 DashScope；混合生产则将录音发送给豆包 Seeduplex 获取转写和语音回复。发布包保存在 runtime/releases/。仅上传已获授权的数据；管线保存规则与新春活动的临时录音规则不同。</p></details>
+            <details><summary>新春活动的录音会自动进入数据产线吗？</summary><p>不会。新春声场用于方言和灯谜体验，语音走豆包接口，原始上传录音在请求结束后删除，不自动成为管线会话。需要生产数据时请使用任务台和录制台。</p></details>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

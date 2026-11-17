@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>任务台 · Signal Desk</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="task">
+  <div class="app">
+    <aside class="sidebar" aria-label="生产工作台导航">
+      <a class="brand" href="index.html" aria-label="Signal Desk 首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-copy"><strong>Signal Desk</strong><span>FULL-DUPLEX DATA / P0</span></span>
+      </a>
+      <p class="side-label">生产工作区</p>
+      <nav class="side-nav" aria-label="主要工作台">
+        <a href="index.html"><span class="nav-index">00</span><span class="nav-name">产线总览</span><span class="nav-count">7</span></a>
+        <a href="task-console.html" aria-current="page"><span class="nav-index">01</span><span class="nav-name">任务台</span><span class="nav-count">8</span></a>
+        <a href="recording-room.html"><span class="nav-index">02</span><span class="nav-name">录制台</span><span class="nav-count">3</span></a>
+        <a href="qa-workbench.html"><span class="nav-index">03</span><span class="nav-name">双轨质检</span><span class="nav-count">12</span></a>
+        <a href="release-compiler.html"><span class="nav-index">04</span><span class="nav-name">发布台</span><span class="nav-count">2</span></a>
+        <a href="guide.html"><span class="nav-index">06</span><span class="nav-name">操作指南 / FAQ</span></a>
+      </nav>
+      <div class="side-foot">
+        <b>CATALOG / 20 SCENARIOS</b>
+        配额按验收事件统计<br>
+        发布即冻结模板修订
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumbs">WORKSPACE / 任务台 / 新建批次</div>
+        <div class="timecode">
+          <span>DRAFT <strong>未保存</strong></span>
+          <span>MODEL <strong data-live-model>连接中</strong></span>
+          <span>TTS <strong data-live-tts>连接中</strong></span>
+          <span>TEMPLATE REV <strong data-template-revision>加载中</strong></span>
+        </div>
+      </header>
+
+      <section class="page-head">
+        <div>
+          <p class="eyebrow">Commission / Batch setup</p>
+          <h1>先定事件，再配数量。</h1>
+          <p>场景模板只描述“要采集什么行为”。配额按通过复核的事件数计算，不按上传文件数或合成调用数计算。</p>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="guide.html#synthesis">合成操作指南</a>
+          <a class="btn ghost" href="#role-preview">查看当前角色卡</a>
+          <button class="btn primary" type="button" data-create-batch disabled>发布批次 →</button>
+        </div>
+      </section>
+
+      <div class="grid sidebar-layout">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="panel-kicker">场景模板 / 20 个场景 · 60 条示例</span>
+              <h2>批次配方</h2>
+            </div>
+            <span class="badge teal">事件驱动</span>
+          </div>
+
+          <div class="form-section">
+            <h3>数据来源 · 当前支持 3 类</h3>
+            <p>这是声音来源的分类，不是采集方式的全部。先选谁来发声，再选场景和示例。</p>
+            <div class="mode-options" data-mode-group data-mode-output="#route-value">
+              <button class="mode-card" type="button" data-mode="真人双轨" aria-pressed="true">
+                <span class="mode-icon" aria-hidden="true"></span>
+                <b>真人双轨</b>
+                <span>用户和助手均由真人演绎并分别录音；当前助手轨需单独导入。</span>
+              </button>
+              <button class="mode-card" type="button" data-mode="脚本合成">
+                <span class="mode-icon" aria-hidden="true"></span>
+                <b>脚本合成</b>
+                <span>用户和助手均由 TTS 自动合成，无需真人演绎。</span>
+              </button>
+              <button class="mode-card" type="button" data-mode="混合生产">
+                <span class="mode-icon" aria-hidden="true"></span>
+                <b>混合生产</b>
+                <span>真人与豆包 Seeduplex 持续流式对话，直接附和或插话，保存独立双轨。</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <details>
+              <summary>还有哪些采集方式？助手能主动引导我聊天吗？</summary>
+              <p>可以采用 AI 引导采集：由模型先开场、追问，真人自然回答。其他方式还包括双人自由对话、Wizard-of-Oz（真人在后台扮演助手）、经授权的交互日志，以及录音回放评测。</p>
+              <p>选择“混合生产”进入持续流式通话：豆包自动开场，您直接说话。麦克风持续采集，回复边生成边播放，无需逐轮发送；交互事件录后复核。</p>
+              <a href="guide.html#collection-modes">查看方式比较与角色分工 →</a>
+            </details>
+          </div>
+
+          <div class="form-section">
+            <h3>场景与授权</h3>
+            <p>这里的选择会写进每个 session；后续不得被批次默认值覆盖。</p>
+            <div class="field-grid">
+              <div class="field">
+                <label for="language">语言 / 地区</label>
+                <select id="language">
+                  <option>zh-CN · 普通话</option>
+                  <option>zh-CN + th-TH · 混说</option>
+                  <option>zh-CN + en-US · 混说</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="template">场景模板</label>
+                <select id="template" disabled>
+                  <option>正在加载 20 个场景模板…</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rights">授权用途</label>
+                <select id="rights">
+                  <option>ASR / 全双工训练 / 内部评测</option>
+                  <option>全双工训练 / 内部评测</option>
+                  <option>仅内部回归</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="duration">单会话时长</label>
+                <select id="duration">
+                  <option>60–120 秒</option>
+                  <option>30–60 秒</option>
+                  <option>120–240 秒</option>
+                </select>
+              </div>
+              <div class="field wide">
+                <label for="behavior-profile">合成交互配方</label>
+                <select id="behavior-profile">
+                  <option value="rich">丰富交互 · 附和 + 打断 + 插问 + 等待（8–12 轮）</option>
+                  <option value="backchannel">定向附和 · 助手保持说话</option>
+                  <option value="interruption">定向打断 · 助手让出话轮</option>
+                  <option value="interjection">定向插问 · 回答后接回主题</option>
+                  <option value="pause">定向等待 · 留出思考间隔</option>
+                  <option value="natural">自然轮替 · 不强制覆盖重叠行为</option>
+                </select>
+                <span class="muted">仅控制脚本合成。混合生产的交互来自你的真实录音与操作，不由合成配方伪造。</span>
+              </div>
+              <div class="field wide">
+                <label for="scenario">场景提示</label>
+                <textarea id="scenario">助手正在播报机场路线。用户在第 3 秒后提出“等等，改去酒店”。助手应在 500 ms 内停止旧播报，等待用户说完整句，再执行新目的地。</textarea>
+              </div>
+            </div>
+            <div id="scenario-examples" class="scenario-examples">
+              <h3>场景示例 · 先选模板，再选一条</h3>
+              <p>每个场景提供 3 条示例，真人录制和脚本合成都可参考。点击“填入场景提示”后仍可修改，不会自动创建任务。</p>
+              <div data-scenario-example-list></div>
+              <p role="status" aria-live="polite" data-scenario-example-status>正在加载场景与示例…</p>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>事件配额</h3>
+            <p>同一触发词生成继续、纠正和附和对照，避免样本只覆盖正确让出。</p>
+            <div class="quota" role="group" aria-label="事件配额进度">
+              <div class="quota-row">
+                <span>纠正 · yield</span>
+                <div class="quota-bar"><span style="--value: 72%"></span></div>
+                <span class="mono">120</span>
+              </div>
+              <div class="quota-row">
+                <span>附和 · backchannel</span>
+                <div class="quota-bar"><span style="--value: 44%"></span></div>
+                <span class="mono">080</span>
+              </div>
+              <div class="quota-row">
+                <span>停顿 · hold</span>
+                <div class="quota-bar"><span style="--value: 36%"></span></div>
+                <span class="mono">060</span>
+              </div>
+              <div class="quota-row">
+                <span>继续 · continue</span>
+                <div class="quota-bar"><span style="--value: 58%"></span></div>
+                <span class="mono">100</span>
+              </div>
+            </div>
+            <div class="note" style="margin-top: 14px">
+              建议先导规模：真人双轨 5–10 小时、300–500 个复核事件、3,000–5,000 条定向合成。当前配方是可编辑的设计样例。
+            </div>
+          </div>
+        </section>
+
+        <aside class="stack" aria-label="批次调度与角色卡">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <span class="panel-kicker">Batch summary</span>
+                <h2>调度摘要</h2>
+              </div>
+              <span class="badge ochre">草稿</span>
+            </div>
+            <div class="panel-body">
+              <dl class="summary-list">
+                <div><dt>生产路线</dt><dd id="route-value">真人双轨</dd></div>
+                <div><dt>模板修订</dt><dd data-template-version>加载中</dd></div>
+                <div><dt>目标会话</dt><dd>240</dd></div>
+                <div><dt>目标事件</dt><dd>360</dd></div>
+                <div><dt>说话人覆盖</dt><dd>≥ 24</dd></div>
+                <div><dt>预计预算</dt><dd>¥ 18,400</dd></div>
+                <div><dt>优先级</dt><dd>P0 · 中文主链</dd></div>
+              </dl>
+            </div>
+            <div class="freeze-box">
+              <b>发布时冻结什么？</b>
+              模板修订、角色卡、授权用途、事件 schema 和切分规则。修改模板只影响新批次。
+            </div>
+            <div class="panel-body" style="padding-top: 0">
+              <button class="btn primary block" type="button" data-create-batch disabled>创建真实模型批次</button>
+            </div>
+          </section>
+
+          <section class="panel dark" id="role-preview">
+            <div class="panel-head">
+              <div>
+                <span class="panel-kicker">Role cards</span>
+                <h2>双人角色预览</h2>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="origin" style="border-color: var(--teal); background: #1b292b; color: #edf1ec">
+                <b>用户角色</b>
+                <span data-user-role>选择模板后显示用户角色要求。</span>
+              </div>
+              <div class="origin" style="margin-top: 8px; border-color: var(--ochre); background: #1b292b; color: #edf1ec">
+                <b>助手角色</b>
+                <span data-assistant-role>选择模板后显示助手角色要求。</span>
+              </div>
+              <div class="note" style="margin-top: 12px; background: #273638; border-color: #d2a04b; color: #d9d2bf">
+                <span data-scenario-goal>选择模板后查看采集重点。</span>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+  <script src="assets/live.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[submodule "opensource/DuplexChat"]
+	path = opensource/DuplexChat
+	url = https://github.com/sarulab-speech/DuplexChat.git
+	branch = master
+[submodule "opensource/duplexgen-code"]
+	path = opensource/duplexgen-code
+	url = https://github.com/duplexgen/duplexgen-code.git
+	branch = main
+[submodule "opensource/DuplexOmni"]
+	path = opensource/DuplexOmni
+	url = https://github.com/MuyeHuang/DuplexOmni.git
+	branch = main
+[submodule "opensource/Easy-Turn"]
+	path = opensource/Easy-Turn
+	url = https://github.com/ASLP-lab/Easy-Turn.git
+	branch = main

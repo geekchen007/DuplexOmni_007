@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豆包 Seeduplex 接入 · 解决方案 Story</title>
+<style>
+:root{color-scheme:light;--ink:#17263d;--muted:#526177;--blue:#164681;--navy:#102540;--red:#af2536;--line:#d9e2ed;--paper:#f3f6fa;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 "Inter","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--blue);text-underline-offset:.22em}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1379de;outline-offset:3px}
+.wrap{width:min(1136px,calc(100% - 64px));margin:auto}
+header{color:white;background:linear-gradient(120deg,#10233e 15%,#163f68);border-top:5px solid #ca3d4e;padding:48px 0 39px}
+.meta{font-size:.84rem;letter-spacing:.09em;color:#d2e3f6}h1{font-size:clamp(2rem,5.2vw,3.7rem);line-height:1.16;letter-spacing:-.045em;margin:.25em 0 .3em}header p{color:#e6effa;max-width:780px;font-size:1.08rem;margin:0}
+nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;flex-wrap:wrap;gap:7px 22px;padding:13px 0}nav a{text-decoration:none;font-size:.87rem;font-weight:700}
+main{padding:24px 0 60px}section{margin:0 0 22px;background:white;padding:30px;border:1px solid var(--line);border-radius:12px;scroll-margin-top:12px}
+h2{font-size:1.67rem;line-height:1.27;margin:0 0 14px;letter-spacing:-.02em}h3{font-size:1.08rem;color:var(--blue);margin:17px 0 5px}p{margin:0 0 11px}ul,ol{margin:6px 0 12px;padding-left:1.4em}li+li{margin-top:4px}
+.lead{color:var(--muted);max-width:850px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{background:#f4f7fb;border:1px solid var(--line);border-radius:8px;padding:13px 15px}.tile h3{margin:0 0 4px}.tile p:last-child{margin-bottom:0}
+.callout{background:#fff3f3;border-left:4px solid var(--red);padding:12px 15px;margin:14px 0 0}.callout p:last-child{margin:0}
+.table{overflow:auto;margin:12px 0 14px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;text-align:left;font-size:.91rem}th,td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line)}thead th{background:#e7eef7;color:#122f55}tbody th{color:#194778;min-width:106px}tbody tr:last-child>*{border-bottom:0}tbody tr:nth-child(even){background:#f7f9fc}
+.flow{margin:18px 0;display:grid;justify-items:center;gap:7px}.node{border:1px solid #b9cce2;border-radius:8px;background:#eff5fd;color:#173b65;text-align:center;padding:9px 13px}.node b{display:block}.node small{color:var(--muted)}.flow .hub{background:var(--navy);color:#fff;border-color:var(--navy)}.flow .hub small{color:#d2e3f6}.flow .join{width:min(100%,600px)}.split{width:min(100%,740px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.connector{font-size:1.15rem;line-height:1;color:#306395}
+details{border-top:1px solid var(--line);padding:10px 0}details:last-child{padding-bottom:0}summary{cursor:pointer;font-weight:750;color:#183c64}details p:first-of-type{margin-top:8px}
+pre{margin:12px 0;background:#102540;color:#e8f2ff;overflow:auto;border-radius:8px;padding:15px;font:.83rem/1.62 var(--mono)}code{font-family:var(--mono);overflow-wrap:anywhere}pre code{overflow-wrap:normal}.small{font-size:.87rem;color:var(--muted)}
+.sim{background:#f4f8fd;border:1px solid #b9cce2;border-radius:9px;padding:15px;margin:14px 0}fieldset{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:7px 15px}legend{font-weight:700;margin-bottom:5px}label{cursor:pointer}output{font-variant-numeric:tabular-nums;font-weight:700}.timeline{display:grid;gap:6px;margin:5px 0 11px}.track{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:center;font-size:.83rem;font-weight:650}.rail{position:relative;height:24px;border-radius:4px;background:#e0e8f2;overflow:hidden}.clip{position:absolute;left:var(--start);width:var(--width);height:100%;border-radius:3px;background:#3469a7}.clip.user{background:#ac4051}.playhead{position:absolute;left:var(--progress,32%);inset-block:0;width:2px;background:#0e1824;z-index:1}#seek{width:100%;margin:2px 0}.notice{background:white;padding:8px 10px;border-radius:5px;border:1px solid var(--line);margin:8px 0 0;min-height:3em}
+@media(max-width:680px){.wrap{width:calc(100% - 26px)}header{padding:32px 0}section{padding:17px}h2{font-size:1.43rem}.grid{grid-template-columns:1fr}.split{gap:5px}.split .node{padding:7px 4px}.split .node small{font-size:.76rem}.table table.wide{min-width:620px}th,td{padding:8px 9px}}
+@media print{body{background:#fff}nav{display:none}.wrap{width:100%}header{background:white;color:#142840;padding:12px 0}header p,.meta{color:#263b54}section{margin-bottom:10px;padding:12px}tr,.tile,.sim{break-inside:avoid}a{color:inherit}details> :not(summary){display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+button{font:inherit;font-weight:700;color:var(--blue);background:#edf4fc;border:1px solid #b9cce2;border-radius:6px;padding:6px 12px;cursor:pointer;margin-top:8px}button:hover{background:#e0edfc}
+.skip-link{position:fixed;top:8px;left:12px;transform:translateY(-150%);z-index:20;background:white;padding:10px 16px}.skip-link:focus{transform:none}
+.doc-nav{position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #1025400a}.doc-nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:8px 0}.doc-nav a{flex-shrink:0;padding:8px 12px;border-radius:5px;min-height:44px;display:flex;align-items:center}.doc-nav a:hover,.doc-nav a[aria-current]{background:#e7eef7;color:#102540}
+section{scroll-margin-top:84px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid #b9cce2;border-radius:6px;text-decoration:none;font-weight:700;background:#edf4fc;color:#164681;margin:0}.action.primary{background:#fff;color:#102540;border-color:#fff}.hero-actions .action.secondary{background:transparent;color:white;border-color:#839db9}
+.section-label{text-transform:uppercase;color:var(--muted);font-size:.8rem;letter-spacing:.08em;margin-bottom:8px}.start-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;counter-reset:step}.start-steps li{counter-increment:step;margin:0;padding:16px;border:1px solid var(--line);border-radius:8px}.start-steps li::before{content:"0" counter(step);display:block;font:700 1.2rem var(--mono);color:var(--blue);margin-bottom:12px}.start-steps h3{margin:0 0 8px}.start-steps p{font-size:.94rem}.status-tag{display:inline-block;padding:3px 9px;background:#e7eef7;border:1px solid #b9cce2;color:#183c64;font-size:.8rem;border-radius:4px;margin:10px 0}
+.code-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}.code-actions button{margin:0;min-height:44px}summary{min-height:44px;padding:8px 0}.table:focus-visible,main:focus-visible{outline:3px solid #1379de;outline-offset:3px}.table-note{font-size:.85rem;color:var(--muted)}.role-note{background:#edf4fc;border-left:4px solid var(--blue);padding:14px 16px;margin:16px 0}.doc-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:0 0 32px;font-size:.9rem;color:var(--muted)}
+@media(max-width:680px){.start-steps{grid-template-columns:1fr}.hero-actions .action{flex:1 1 auto}.split{grid-template-columns:1fr;gap:8px}.split .node{padding:10px}h1{font-size:2rem;line-height:1.25}.doc-nav a{padding:8px 10px}.doc-footer{padding-bottom:24px}}
+@media print{.doc-nav,.hero-actions,.code-actions,.skip-link,.doc-footer{display:none}.start-steps{grid-template-columns:repeat(3,minmax(0,1fr))}details{break-inside:auto}section{scroll-margin-top:0}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">跳到正文</a>
+<header id="top"><div class="wrap">
+<div class="meta">全双工语音数据产线／供应商接入方案 v1.0</div>
+<h1>接入豆包，验证真实双工对话。</h1>
+<p>在回归 Worker 中以真实节奏向豆包回放用户音轨，采集回复、交互事件和播放时序。首期跑通单句和多轮插话，按同一套指标观察抢话、误停与改口恢复。</p>
+<div class="hero-actions"><a class="action primary" href="#start">从单句验证开始 →</a><a class="action secondary" href="#replay">查看回归用例</a><a class="action secondary" href="full_duplex_data_pipeline_story.html">产线整体方案</a></div>
+</div></header>
+<nav class="doc-nav" aria-label="文档目录"><div class="wrap">
+<a href="#start" aria-current="location">快速开始</a><a href="#story">目标与范围</a><a href="#architecture">接入架构</a><a href="#protocol">协议与鉴权</a><a href="#code">运行示例</a><a href="#replay">回归用例</a><a href="#acceptance">开发与验收</a><a href="#faq">常见问题</a><a href="#refs">参考资料</a>
+</div></nav>
+<main class="wrap" id="main-content" tabindex="-1">
+<section id="start" aria-labelledby="start-title">
+<p class="section-label">先分清角色，再验证一条录音</p>
+<h2 id="start-title">第一次接入，按这三步走</h2>
+<p class="lead">本页是开发接入与回归方案，不是在线录音台。下载示例后在本机运行；页面不会读取麦克风，也不接收 API Key。</p>
+<div class="role-note"><strong>这条回归链路，助手自动播报。</strong><br>用户侧：回放一条预先录制的用户音轨。助手侧：豆包根据输入实时生成回复，由客户端播放器自动播出；无需再找人演绎助手。原始样本中的助手轨用于对照，不作为豆包的回复回放。</div>
+<ol class="start-steps">
+<li><h3>准备输入与权限</h3><p>准备已获授权的单句录音、项目 API Key、Python 3.11+ 和 FFmpeg。</p><a href="#protocol">核对鉴权与音频格式 →</a></li>
+<li><h3>先取得一条回复</h3><p>下载 Python 示例，将录音转为 16 kHz 单声道，运行后试听 reply.wav。</p><a href="#code">查看命令并下载脚本 →</a></li>
+<li><h3>再验证打断行为</h3><p>单句跑通后接入播放器与回放器，逐项测试附和、改口和句中停顿。</p><a href="#replay">查看输入与验收信号 →</a></li>
+</ol>
+<span class="status-tag">实施状态：接入方案与示例；线上验收待实际项目验证</span>
+<details><summary>录制、合成和豆包回归中，两个角色分别由谁完成？</summary>
+<div class="table" role="region" aria-label="各生产方式的角色分工" tabindex="0"><table><thead><tr><th>方式</th><th>用户侧</th><th>助手侧</th></tr></thead><tbody>
+<tr><th>真人双轨</th><td>真人演绎并录音。</td><td>另一位真人按角色提示演绎并独立录音。当前网页麦克风只录用户，助手录音需单独导入。</td></tr>
+<tr><th>脚本合成</th><td>按剧本由 TTS 合成。</td><td>按剧本由 TTS 合成，无需真人演绎。</td></tr>
+<tr><th>混合生产</th><td>真人录下回答，可手动附和、打断和插问。</td><td>豆包 Seeduplex 直接识别真人录音并返回语音回复，保存已播放部分。浏览器目前按片段收发，尚未接通连续流式双工。</td></tr>
+<tr><th>豆包回归（本页）</th><td>按原始时间轴自动回放已有用户轨。</td><td>豆包实时生成；回放器连接播放器后自动播报。单句脚本只保存 WAV，需手动试听。</td></tr>
+</tbody></table></div>
+<p class="small">要录制或合成数据，请先启动本地产线服务，再打开 <a href="http://127.0.0.1:8000/guide.html">操作指南</a>。本页本地阅读与脚本下载不依赖该服务。</p>
+</details>
+</section>
+<section id="story">
+<h2>目标与范围</h2>
+<div class="grid">
+<div class="tile"><h3>背景 · Situation</h3><p>产线已经定义了真人、合成与混合双轨样本。接入外部全双工模型后，同一批样本可以在可重复的播放链路下观察自然判停、附和、打断后的恢复等行为。</p></div>
+<div class="tile"><h3>任务 · Task</h3><p>评测工程师可从发布快照发起豆包回归，失败可定位到输入片段、模型事件或客户端播放。算法人员可按相同的会话时间轴比较候选版本。</p></div>
+<div class="tile"><h3>实现 · Action</h3><p>新增 Seeduplex Provider，复用产线的用户轨、事件时间窗、回归工具桩和快照。Provider 负责 WSS 会话和音频收发，回放器负责按时间播放、注入和计时。</p></div>
+<div class="tile"><h3>验收 · Result</h3><p>从获授权的一条中文录音跑通鉴权与流式语音回复。再用固定用例验证附和继续、真打断停播、改口更新任务，并输出带模型版本与回放配置的回归报告。</p></div>
+</div>
+<div class="callout"><p><strong>P0 范围</strong>中文和英文语音回归。泰英等混说用例单列为探索切片。固定台词渲染、工具调用和批量调度分别在后续阶段接入。</p></div>
+</section>
+<section id="architecture">
+<h2>接入架构</h2>
+<p>入口复用产线的回归包。Worker 按样本创建独立会话，在服务端托管凭证。带麦克风的调试页面也只接自己的网关，由网关连火山。</p>
+<div class="flow" role="group" aria-label="回归包通过 Worker、豆包和客户端播放器生成可追溯回归结果">
+<div class="node hub join"><b>产线回归包</b><small>用户轨 · 触发点 · 期望动作 · 工具桩</small></div>
+<div class="connector" aria-hidden="true">↓</div>
+<div class="split">
+<div class="node"><b>回放调度</b><small>PCM 分帧、按时注入</small></div>
+<div class="node"><b>Seeduplex Provider</b><small>鉴权、双向收发、事件归一化</small></div>
+<div class="node"><b>播放与计时</b><small>缓冲、停播、记录实际播放进度</small></div>
+</div>
+<div class="connector" aria-hidden="true">↓</div>
+<div class="node hub join"><b>回归结果</b><small>回复音频 · 事件 JSONL · 播放日志 · 指标与失败归因</small></div>
+</div>
+<div class="grid">
+<div class="tile"><h3>行为回归</h3><p>保留原始停顿，连续发双工上行。助手播放期间的用户输入来自同一用例的用户轨或触发片段。自然行为与客户端强制操作分别打标签并分组出数。</p></div>
+<div class="tile"><h3>固定助手轨</h3><p>按台词渲染时，使用 <code>speech_text_buffer.replacement.append</code> 与 <code>speech_text_buffer.replacement.commit</code>，也可选独立 TTS。生成后做词级对齐，写入渲染来源和版本。入训练前核对对应数据用途授权。</p></div>
+</div>
+</section>
+<section id="protocol">
+<h2>协议与鉴权</h2>
+<p>在对应的火山引擎豆包语音项目开通实时语音模型服务，再创建项目 API Key。服务端从密钥管理或注入环境变量读取。<a href="https://console.volcengine.com/speech/new/setting/apikeys?projectName=default">豆包语音控制台</a></p>
+<div class="table"><table class="wide"><thead><tr><th>项目</th><th>取值与实现</th></tr></thead><tbody>
+<tr><th>连接与模型</th><td><code>wss://openspeech.bytedance.com/api/v3/duplex/realtime/dialogue</code><br><code>X-Api-Key</code> 请求头，<code>session.model</code> 固定为 <code>1.2.6.1</code>。使用 Seeduplex JSON 事件协议。</td></tr>
+<tr><th>初始化</th><td>发送 <code>session.create</code>，配置输入、输出、音色与可选系统提示词。收到 <code>session.created</code> 后进入收发状态，记录 <code>session.id</code> 和握手响应的 <code>X-Tt-Logid</code>。</td></tr>
+<tr><th>上行音频</th><td>输入 <code>pcm</code>、16 kHz、单声道、16-bit 小端。每 20 ms 发送 640 字节 PCM，Base64 放到 <code>input_audio_buffer.append.audio</code>；按音频时钟发送，保留句内静音。</td></tr>
+<tr><th>下行音频</th><td>请求 <code>pcm_s16le</code>、24 kHz。解码 <code>response.output_audio.delta</code> 的 <code>delta</code> 后交给播放器。<code>response.output_audio.done</code> 标记该轮模型音频合成结束。</td></tr>
+<tr><th>静音与打断</th><td>停止上行帧时发送 <code>input_audio_mute.commit</code>，恢复采集前发送 <code>input_audio_unmute.commit</code>。<code>input_audio_buffer.commit</code> 用于强制判停，<code>response.cancel</code> 用于显式中断；同时记录本地清队列与实际停播。</td></tr>
+<tr><th>收尾与错误</th><td>发送 <code>session.close</code>，等 <code>session.closed</code> 再关连接。鉴权与参数错误停止重试；对配额或暂态错误做有界退避，并将重试登记为新尝试。进行中的样本按失败原因重跑整段，保留前次日志。</td></tr>
+</tbody></table></div>
+<p class="small">协议版本、音色与可用能力以项目控制台为准。<a href="https://docs.volcengine.com/docs/doubao-voice/end-to-end-real-time-voice-full-duplex-version?lang=zh">官方接口与 Demo</a> · <a href="https://docs.volcengine.com/docs/doubao-voice/access-must-read?lang=zh">音频约束与事件对照</a></p>
+</section>
+<section id="code">
+<h2>运行示例 · 先验证一条回复</h2>
+<p>准备一段单句中文录音，使用 Python 3.11+。脚本并发发送和接收，等待第一段有音频的回复，保存为 24 kHz WAV。示例末尾补 1.2 秒静音用于冒烟测试，正式回归保留样本原始时间轴。</p>
+<p class="small">用户输入来自 user.wav；助手回复由豆包自动生成。此脚本不自动播放、不录制真人助手，也不代表已经完成多轮双工回归。</p>
+<h3>1. 下载脚本，准备环境</h3>
+<div class="code-actions"><button id="save-code" type="button">下载 seed_duplex.py</button><span id="code-status" class="small" role="status" aria-live="polite"></span></div>
+<p>将脚本和 <code>user.wav</code> 放在同一个目录。在该目录打开终端，按操作系统选择命令。API Key 只在自己的终端中配置。</p>
+<details open><summary>Windows · PowerShell</summary>
+<pre><code>python -m pip install "websockets&gt;=14"
+$seedKey = Read-Host '豆包语音 API Key' -AsSecureString
+$env:VOLC_SPEECH_API_KEY = [System.Net.NetworkCredential]::new('', $seedKey).Password
+Remove-Variable seedKey
+ffmpeg -i user.wav -ac 1 -ar 16000 -c:a pcm_s16le user_16k.wav
+python seed_duplex.py user_16k.wav reply.wav</code></pre>
+<p class="small">密钥输入会隐藏，仅配置到当前终端进程；关闭终端后需重新配置。</p>
+</details>
+<details><summary>macOS / Linux · Bash</summary>
+<pre><code>python -m pip install "websockets>=14"
+read -rsp '豆包语音 API Key: ' VOLC_SPEECH_API_KEY; echo
+export VOLC_SPEECH_API_KEY
+ffmpeg -i user.wav -ac 1 -ar 16000 -c:a pcm_s16le user_16k.wav
+python seed_duplex.py user_16k.wav reply.wav</code></pre>
+</details>
+<h3>2. 检查输出，再接入回放器</h3>
+<p>终端应输出会话 ID 与 Logid，并生成非空的 <code>reply.wav</code>。用本地播放器试听回复；出错时保留 Logid，并按<a href="#faq">常见问题</a>排查。单句通过后再做下方多轮回归。</p>
+<details id="source-code"><summary>查看完整 Python 源码（可选展开）</summary>
+<pre><code id="python-code">import asyncio
+import base64
+import json
+import os
+import sys
+import wave
+from uuid import uuid4
+
+from websockets.asyncio.client import connect
+
+URL = &quot;wss://openspeech.bytedance.com/api/v3/duplex/realtime/dialogue&quot;
+
+
+async def run(input_path, output_path):
+    with wave.open(input_path, &quot;rb&quot;) as src:
+        if (src.getnchannels(), src.getsampwidth(), src.getframerate()) != (1, 2, 16000):
+            raise ValueError(&quot;输入需要 16 kHz、单声道、16-bit PCM WAV&quot;)
+        pcm = src.readframes(src.getnframes())
+    if not pcm:
+        raise ValueError(&quot;输入 WAV 为空&quot;)
+
+    async with connect(URL, additional_headers={
+        &quot;X-Api-Key&quot;: os.environ[&quot;VOLC_SPEECH_API_KEY&quot;],
+    }) as ws:
+        async def send(event_type, **fields):
+            await ws.send(json.dumps({
+                &quot;type&quot;: event_type, &quot;event_id&quot;: uuid4().hex, **fields,
+            }))
+
+        async def receive():
+            event = json.loads(await ws.recv())
+            if event[&quot;type&quot;] == &quot;error&quot;:
+                raise RuntimeError(event)
+            return event
+
+        async def wait_for(event_type):
+            while (event := await receive())[&quot;type&quot;] != event_type:
+                pass
+            return event
+
+        await send(&quot;session.create&quot;, session={
+            &quot;model&quot;: &quot;1.2.6.1&quot;,
+            &quot;instructions&quot;: &quot;你是语音助手，请用一句简短的中文回答。&quot;,
+            &quot;audio&quot;: {
+                &quot;input&quot;: {&quot;format&quot;: {&quot;type&quot;: &quot;pcm&quot;, &quot;rate&quot;: 16000}},
+                &quot;output&quot;: {
+                    &quot;format&quot;: {&quot;type&quot;: &quot;pcm_s16le&quot;, &quot;rate&quot;: 24000},
+                    &quot;voice&quot;: &quot;zh_female_vv_jupiter_bigtts&quot;,
+                },
+            },
+        })
+        session = await asyncio.wait_for(wait_for(&quot;session.created&quot;), 10)
+        print(&quot;session:&quot;, session[&quot;session&quot;][&quot;id&quot;],
+              &quot;logid:&quot;, ws.response.headers.get(&quot;X-Tt-Logid&quot;))
+
+        async def upload():
+            # 末尾补 1.2 秒静音，让模型按音频自然判停。
+            clip = pcm + bytes(60 * 640)
+            for start in range(0, len(clip), 640):
+                frame = clip[start:start + 640].ljust(640, b&quot;\0&quot;)
+                await send(&quot;input_audio_buffer.append&quot;,
+                           audio=base64.b64encode(frame).decode(&quot;ascii&quot;))
+                await asyncio.sleep(0.020)
+            await send(&quot;input_audio_mute.commit&quot;)
+
+        async def collect():
+            audio = bytearray()
+            while True:
+                event = await receive()
+                if event[&quot;type&quot;] == &quot;response.output_audio.delta&quot;:
+                    audio.extend(base64.b64decode(event[&quot;delta&quot;]))
+                elif event[&quot;type&quot;] == &quot;response.output_audio.done&quot; and audio:
+                    return audio
+
+        async with asyncio.timeout(len(pcm) / 32000 + 20):
+            async with asyncio.TaskGroup() as group:
+                group.create_task(upload())
+                reply = group.create_task(collect())
+        await send(&quot;session.close&quot;)
+        await asyncio.wait_for(wait_for(&quot;session.closed&quot;), 5)
+
+    with wave.open(output_path, &quot;wb&quot;) as dst:
+        dst.setparams((1, 2, 24000, 0, &quot;NONE&quot;, &quot;not compressed&quot;))
+        dst.writeframes(reply.result())
+
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(run(sys.argv[1], sys.argv[2]))
+</code></pre>
+</details>
+<p class="small">示例已验证模拟连接和 WAV 输出。线上鉴权、音色权限与端到端行为待用实际项目 Key 验收。示例输出 WAV 用于听回复，多轮回归还需播放器和逐事件采集。</p>
+</section>
+<section id="replay">
+<h2>回归设计 · 测到真实停播</h2>
+<div class="role-note"><strong>助手由模型说，回放器负责播。</strong>回放器按时间轴发送用户录音，同时接收并播放豆包回复。表中的“注入”指自动发送用户片段，不是要求操作员现场演绎。验收应测播放器实际停播，不能只看服务器停止发包。</div>
+<p>使用同一个本地单调时钟记录上传、接收与播放事件。发送调度写入计划时间和实际时间，播放记录实际呈现的采样位置。对依赖助手播报用词的用例，预设可观测触发点；目标词没有出现时单列为触发未命中，并报告分母。</p>
+<div class="table"><table class="wide"><thead><tr><th>用例</th><th>输入安排</th><th>验收信号</th></tr></thead><tbody>
+<tr><th>短附和</th><td>播报路线中间注入「嗯」。</td><td>原回复保持连续，无错误停播或任务重启。附和误停率按触发成功的附和样本计算。</td></tr>
+<tr><th>真打断与改口</th><td>在与附和配对的播放位置注入「等等，改去酒店」。</td><td>按期望动作让话。停播延迟为「用户插话起点 → 播放器实际停止旧回复」，按成功匹配的打断报告 P50/P95，同时报告漏打断率。</td></tr>
+<tr><th>句中停顿</th><td>保留「我要去……」后的自然停顿及后续地名。</td><td>在句中停顿内无抢话。联合看句末到实际首音的延迟，防止通过一直等待改善误抢指标。</td></tr>
+<tr><th>旧结果晚到 · P1</th><td>用户改口后回传旧任务结果，再回传当前任务结果。</td><td>同一个 <code>call_id</code> 配对请求与回传，应用端维护任务版本。旧结果没有触发可听播报，当前目的地和最终工具参数正确。</td></tr>
+</tbody></table></div>
+<h3>结果附在回归执行记录</h3>
+<p>每次执行记录 <code>release_id</code>、<code>sample_id</code>、<code>attempt_id</code>、模型、音色、会话 ID 和 Logid。事件 JSONL 带单调时钟、音频采样位置和事件名。分别保存用户输入、服务器返回音频、实际播放轨和评分结果。收到音频包的时间用于诊断网络与排队，客户端播出时间用于体验指标。</p>
+</section>
+<section id="acceptance">
+<h2>开发 Story 与验收</h2>
+<div class="table"><table class="wide"><thead><tr><th>阶段</th><th>研发交付</th><th>通过条件</th></tr></thead><tbody>
+<tr><th>阶段一 · 连通验证</th><td>提供 Provider 配置、单句脚本、输入格式校验和事件日志。</td><td>实际项目 Key 跑通创建、PCM 流式输入、24 kHz WAV 输出和会话关闭。可从 Logid 定位错误。</td></tr>
+<tr><th>阶段二 · 双工回归</th><td>接入回归 Worker 和播放器，支持流式交叠、多轮结束、自然判停、显式打断两类运行模式，写入统一结果格式。</td><td>同一个用例可重放。报告区分失败、超时、未触发和业务误判，且能追到实际播放进度。首批用例覆盖附和、句中停顿、纠正与背景话音。</td></tr>
+<tr><th>阶段三 · 批量与工具</th><td>接入限流、预算、失败重跑、固定台词和可选工具桩。通过 <code>response.function_call_arguments.done</code> 接收调用，通过 <code>conversation.item.create</code> 按 <code>call_id</code> 回传结果。</td><td>超配额时能排队或退避，重复任务可定位到尝试记录，过期工具结果在回放中可复现并被识别。用量按官方回包和项目账单核对。</td></tr>
+</tbody></table></div>
+<p><strong>通过标准</strong>接口连通、回归测量正确、模型效果分开验收。停播、抢话与背景误触发的门槛以首批真人回归数据定基线，再由评测负责人冻结。</p>
+</section>
+<section id="faq">
+<h2>常见问题 · 卡住后先看这里</h2>
+<details><summary>我需要找两个人来演绎这段对话吗？</summary><p>做本页豆包回归时不需要：用户侧用已有录音，助手侧由豆包实时生成。只有生产“真人双轨”样本时，才需要两位真人分别演绎并录制两个角色；脚本合成和混合生产的助手轨由 TTS 生成。</p></details>
+<details><summary>运行脚本后为什么没有自动听到助手说话？</summary><p>单句脚本只接收模型音频并保存为 reply.wav，不自动播放。请打开该文件试听。实时播放与打断测量需要在第二阶段接入播放器；下载脚本不等于已经具备在线双工录音台。</p></details>
+<details><summary>鉴权失败或没有生成 reply.wav，先检查什么？</summary><p>确认在运行脚本的同一个终端配置了 VOLC_SPEECH_API_KEY，并核对项目服务权限。检查输入是否为非空的 16 kHz、单声道、16-bit PCM WAV。保留终端错误及 Logid，按错误排查权限、参数或网络，不要在网页中粘贴密钥。</p></details>
+<details><summary>本地打开页面，哪些功能可以直接使用？</summary><p>目录跳转、章节展开和 Python 脚本下载可离线使用。脚本调用豆包需要网络及项目权限；“操作指南”链接需要先启动本地 FastAPI 服务。参考资料链接需要联网。</p></details>
+</section>
+<section id="refs">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://docs.volcengine.com/docs/doubao-voice/end-to-end-real-time-voice-full-duplex-version?lang=zh">火山引擎 · 端到端实时语音（Seeduplex）</a></li>
+<li><a href="https://docs.volcengine.com/docs/doubao-voice/access-must-read?lang=zh">火山引擎 · 端到端实时语音接入必读</a></li>
+<li><a href="https://docs.volcengine.com/docs/doubao-voice/model-list?lang=zh">火山引擎 · 豆包语音模型列表与语种范围</a></li>
+<li><a href="https://docs.volcengine.com/docs/doubao-voice/bidirectional-streaming-text-to-speech-websocket?lang=zh">火山引擎 · 双向流式 TTS</a></li>
+<li><a href="full_duplex_data_pipeline_story.html">全双工语音数据产线开发方案（本地文档）</a></li>
+</ul>
+</section>
+</main>
+<footer class="wrap doc-footer"><span>阅读顺序：单句连通 → 双工回归 → 批量验收</span><a href="#top">返回顶部 ↑</a></footer>
+<script>
+const navLinks = [...document.querySelectorAll('.doc-nav a')];
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    const entry = entries.filter(item => item.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (!entry) return;
+    navLinks.forEach(link => {
+      if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, {rootMargin: '-80px 0px -55% 0px', threshold: 0});
+  document.querySelectorAll('main > section').forEach(section => observer.observe(section));
+}
+const download = document.getElementById('save-code');
+download.addEventListener('click', () => {
+  const code = document.getElementById('python-code').textContent;
+  const url = URL.createObjectURL(new Blob([code], {type: 'text/x-python;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'seed_duplex.py';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  document.getElementById('code-status').textContent = '已请求下载 seed_duplex.py';
+});
+</script>
+</body>
+</html>

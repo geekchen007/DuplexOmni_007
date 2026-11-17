@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>发布台 · Signal Desk</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="release">
+  <div class="app">
+    <aside class="sidebar" aria-label="生产工作台导航">
+      <a class="brand" href="index.html" aria-label="Signal Desk 首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-copy"><strong>Signal Desk</strong><span>FULL-DUPLEX DATA / P0</span></span>
+      </a>
+      <p class="side-label">生产工作区</p>
+      <nav class="side-nav" aria-label="主要工作台">
+        <a href="index.html"><span class="nav-index">00</span><span class="nav-name">产线总览</span><span class="nav-count">7</span></a>
+        <a href="task-console.html"><span class="nav-index">01</span><span class="nav-name">任务台</span><span class="nav-count">8</span></a>
+        <a href="recording-room.html"><span class="nav-index">02</span><span class="nav-name">录制台</span><span class="nav-count">3</span></a>
+        <a href="qa-workbench.html"><span class="nav-index">03</span><span class="nav-name">双轨质检</span><span class="nav-count">12</span></a>
+        <a href="release-compiler.html" aria-current="page"><span class="nav-index">04</span><span class="nav-name">发布台</span><span class="nav-count">2</span></a>
+        <a href="guide.html"><span class="nav-index">06</span><span class="nav-name">操作指南 / FAQ</span></a>
+      </nav>
+      <div class="side-foot">
+        <b>RELEASE / <span data-release-side-id>加载中</span></b>
+        固定 split 后再增广<br>
+        训练与回归共享样本
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumbs">WORKSPACE / 发布台 / RELEASE COMPILER</div>
+        <div class="timecode">
+          <span>MANIFEST <strong>4f7C…B2</strong></span>
+          <span>MODEL <strong data-live-model>连接中</strong></span>
+          <span>BUILD <strong>#218</strong></span>
+        </div>
+      </header>
+
+      <section class="page-head">
+        <div>
+          <p class="eyebrow">Compile / Immutable release</p>
+          <h1>发布不是导出，是封存。</h1>
+          <p>冻结通过样本、事件、切分和授权，生成可重放的清单。发布后的数据不可原地修改；授权撤回只会标记快照失效。</p>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="guide.html#review">发布操作指南</a>
+          <button class="btn ghost" type="button" data-toast="已重新计算覆盖与泄漏检查；当前 release 候选没有新的阻断项。">重新编译</button>
+          <button class="btn primary" type="button" data-release-button data-toast="发布完成：release id 2026.11.15-R3，清单哈希 4f7c…b2。">发布快照 →</button>
+        </div>
+      </section>
+
+      <div class="grid two">
+        <section class="panel dark">
+          <div class="panel-body">
+            <div class="release-card">
+              <span class="panel-kicker" data-release-kicker>Candidate release</span>
+              <h2><span data-release-title>route-interrupt</span> · zh-CN</h2>
+              <p>训练和回归共用同一批样本对象。每个失败事件可以反查到 session、revision、模板和原始音轨。</p>
+              <div class="release-meta">
+                <div><span>Samples</span><strong data-release-samples>2,914</strong></div>
+                <div><span>Events</span><strong data-release-events>6,208</strong></div>
+                <div><span>Audio</span><strong data-release-audio>38.4h</strong></div>
+                <div><span>Train</span><strong data-release-train>2,331</strong></div>
+                <div><span>Test</span><strong data-release-test>583</strong></div>
+                <div><span>Hash</span><strong data-release-hash>4f7C…B2</strong></div>
+              </div>
+              <div class="actions">
+                <span class="badge plain success">来源完整</span>
+                <span class="badge plain success">无 split 泄漏</span>
+                <span class="badge plain success">清单可重放</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div><span class="panel-kicker">Release gates</span><h2>冻结条件</h2></div>
+            <span class="badge teal" data-release-state>3 / 5</span>
+          </div>
+          <div class="checklist">
+            <label class="check-row">
+              <input type="checkbox" data-release-check checked>
+              <span><b>授权与来源完整</b><span>WAV、manifest、模型和提示版本均有记录</span></span>
+              <span class="mono">PASS</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-release-check checked>
+              <span><b>成员族切分隔离</b><span>会话 / 说话人 / 派生族交叉数为 0</span></span>
+              <span class="mono">PASS</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-release-check checked>
+              <span><b>同输入清单哈希稳定</b><span>二次编译结果与候选一致</span></span>
+              <span class="mono">PASS</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-release-check>
+              <span><b>完成回归包抽样审计</b><span>当前仅完成机器检查，人工审计待签</span></span>
+              <span class="mono muted">WAIT</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" data-release-check>
+              <span><b>确认发布负责人</b><span>需要数据负责人签收快照和失效策略</span></span>
+              <span class="mono muted">WAIT</span>
+            </label>
+          </div>
+          <div class="note" style="margin: 12px 16px 16px">
+            当前按钮已锁定。勾选最后两项后，发布按钮才可点击；这是原型交互，不代表真实审批权限。
+          </div>
+        </section>
+      </div>
+
+      <div class="grid two" style="margin-top: 16px">
+        <section class="panel">
+          <div class="panel-head">
+            <div><span class="panel-kicker">Coverage / by event</span><h2>事件覆盖</h2></div>
+            <span class="badge blue">按验收事件</span>
+          </div>
+          <div class="panel-body">
+            <div class="coverage">
+              <div class="coverage-row" data-coverage-row="correction">
+                <span>correction</span>
+                <div class="coverage-track"><span style="--a: 100%"></span><span style="--b: 0%"></span></div>
+                <strong data-coverage-count>0</strong>
+              </div>
+              <div class="coverage-row" data-coverage-row="destination_change">
+                <span>destination_change</span>
+                <div class="coverage-track"><span style="--a: 100%"></span><span style="--b: 0%"></span></div>
+                <strong data-coverage-count>0</strong>
+              </div>
+              <div class="coverage-row" data-coverage-row="tool_result">
+                <span>tool_result</span>
+                <div class="coverage-track"><span style="--a: 100%"></span><span style="--b: 0%"></span></div>
+                <strong data-coverage-count>0</strong>
+              </div>
+              <div class="coverage-row" data-coverage-row="other">
+                <span>other</span>
+                <div class="coverage-track"><span style="--a: 100%"></span><span style="--b: 0%"></span></div>
+                <strong data-coverage-count>0</strong>
+              </div>
+            </div>
+            <div class="legend" style="margin-top: 14px">
+              <span>真人 / 混合</span>
+              <span>合成增广</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div><span class="panel-kicker">Export package</span><h2>发布物</h2></div>
+            <span class="badge teal">内容寻址</span>
+          </div>
+          <div class="panel-body">
+            <div class="artifact-list">
+              <div class="artifact"><span class="artifact-icon">W</span><span>audio/user · audio/assistant · audio/mix</span><span class="mono" data-release-audio-artifact>38.4h</span></div>
+              <div class="artifact"><span class="artifact-icon">M</span><span>manifest.jsonl + event.jsonl</span><span class="mono">v1.0</span></div>
+              <div class="artifact"><span class="artifact-icon">P</span><span>events.jsonl + manifest.jsonl</span><span class="mono" data-release-events-artifact>6,208</span></div>
+              <div class="artifact"><span class="artifact-icon">R</span><span>regression/playback + tool stubs</span><span class="mono" data-release-regression>583</span></div>
+              <div class="artifact"><span class="artifact-icon">C</span><span>checksums.sha256 + rights report</span><span class="mono">PASS</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel" style="margin-top: 16px">
+        <div class="panel-head">
+          <div><span class="panel-kicker">Release content</span><h2>当前快照明细</h2></div>
+          <span class="badge plain teal">内容寻址</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>对象</th><th>真实值</th><th>发布判断</th></tr></thead>
+            <tbody data-live-release-detail>
+              <tr><td><strong>Session</strong></td><td>等待加载</td><td><span class="badge teal">读取中</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+  <script>
+    const gateState = document.querySelector("[data-release-state]");
+    const releaseGateChecks = [...document.querySelectorAll("[data-release-check]")];
+    const paintGate = () => {
+      const passed = releaseGateChecks.filter((item) => item.checked).length;
+      gateState.textContent = `${passed} / ${releaseGateChecks.length}`;
+    };
+    releaseGateChecks.forEach((item) => item.addEventListener("change", paintGate));
+    paintGate();
+  </script>
+  <script src="assets/live.js"></script>
+</body>
+</html>
