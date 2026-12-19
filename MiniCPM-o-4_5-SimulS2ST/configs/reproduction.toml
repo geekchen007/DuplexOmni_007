@@ -1,0 +1,57 @@
+# Experiment specification. Not a SWIFT CLI input.
+[model]
+base = "openbmb/MiniCPM-o-4_5"
+base_revision = "503e754207c94da6bb26850b4469f367c9ea3582"
+released = "owaski/MiniCPM-o-4_5-SimulS2ST-zh-r4-1000h"
+released_revision = "bbb7a086177451b28ae07935800625e6629916da"
+init_vision = false
+use_fast = true
+
+[data]
+sample_rate = 16000
+unit_ms = 1000
+codec_hz = 25
+max_wer = 0.10
+max_qe = 3.0
+phrase_word_floor = 4
+tts_candidates = 8
+
+[training]
+seed = 42
+epochs = 1
+bf16 = true
+max_length = 8192
+optimizer = "adamw_torch"
+learning_rate = 1e-4
+betas = [0.9, 0.95]
+weight_decay = 0.1
+scheduler = "cosine"
+warmup_steps = 0
+world_size = 4
+micro_batch = 2
+gradient_accumulation_steps = 2
+global_batch = 16
+rank = 32
+alpha = 64
+dropout = 0.05
+target_modules = '^(llm|tts)\.model\.layers\.[0-9]+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))$'
+modules_to_save = ["audio_projection_layer", "tts.projector_semantic"]
+text_weight = 1.0
+speech_weight = 0.2
+
+[duplex]
+max_text_tokens_per_unit = 16
+thinker_decoding = "greedy"
+talker_temperature = 0.2
+kv_units = 24
+kv_policy = "context_no_previous_reindex"
+continuous_talker = true
+max_drain_units = 60
+eof_timeout_s = 60
+
+[evaluation]
+seed = 0
+warmup_s = 10
+speeds = [0.8, 1.0, 1.25, 1.5]
+missing_latency_ms = 10000
+missing_xcomet = 0.0

@@ -1,0 +1,13 @@
+__pycache__/
+.venv*/
+.env
+artifacts/
+data/raw/
+data/processed/
+checkpoints/
+runs/
+*.safetensors
+
+# Local upstream snapshots; versions are recorded in third_party/README.md.
+third_party/*
+!third_party/README.md
