@@ -1,0 +1,8 @@
+# Select the CUDA-compatible torch build on the target host first.
+torch
+torchaudio
+transformers==4.51.0
+minicpmo-utils[tts]
+accelerate
+soundfile
+librosa

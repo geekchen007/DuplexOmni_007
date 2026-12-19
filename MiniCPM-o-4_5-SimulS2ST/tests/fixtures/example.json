@@ -1,0 +1,8 @@
+{
+  "id": "synthetic-01",
+  "source_duration_ms": 3900,
+  "phrases": [
+    {"text": "我们可以降价，", "evidence_end_ms": 1650},
+    {"text": "前提是你订购五百件。", "evidence_end_ms": 3720}
+  ]
+}
